@@ -1,0 +1,47 @@
+# Benutzungsanleitung
+
+Dieses Repository ist eine Vorlage um möglichst einfach Prozesse auf dem [OZG-HUB](https://www.ozg-hub.de/) bereitstellen zu können.
+Das dabei durchlaufene Prozessmodell ist ein durch das Innenministerium Baden-Württemberg und die Sächsische Staatskanzlei freigegebenes Standardmodell, um ein möglichst ähnliches Verhalten für alle Prozesse zu gewährleisten.
+Gleichzeitig sollen Mehraufwände für häufig anfallende Aufgaben reduziert werden.
+
+## Zielgruppe
+
+Diese Vorlage richtet sich an Personen, die Erfahrung in der Softwareentwicklung haben (d. h. beispielsweise das Versionskontrollsystem _git_ benutzen und _groovy_-Code lesen können).
+Weniger technisch versierte Personen werden wahrscheinlich mehr Erfolg finden, indem Sie den [Amt24-Blaupauseprozess](https://github.com/Seitenbau/Amt24-Blaupauseprozess) nutzen oder ihre Prozesse durch einen Dienstleister entwickeln lassen.
+
+## Vorgehen zur Nutzung der Vorlage
+
+### Vorbedingungen
+
+1. Prüfen Sie, ob Java mindestens in der Version 17 installiert ist. Beispielsweise über
+   ```bash
+   java --version
+   ```
+2. Installieren Sie eine IDE, welches Groovy-Code verarbeiten kann. Wir empfehlen [IntelliJ IDEA](https://www.jetbrains.com/idea/) und dieses Template beinhaltet bereits entsprechende Einstellungen, um die Nutzung von IntelliJ einfach zu machen. (Hinweis: Die Community Edition ist ausreichend.)
+3. Installieren Sie die IDE [Eclipse](https://www.eclipse.org/downloads/).
+4. Installieren Sie das `Activiti Plugin`
+   1. Öffnen Sie das Menü für neue Software:
+      ![img.png](manual-resources/eclipse-add-software.png)
+   2. Wählen Sie "Add":
+      ![eclipse-add-source](./manual-resources/eclipse-add-source.png)
+   3. Tragen Sie als "Name" einen beliebigen passenden Wert ein. Wir verwenden "Activiti"
+   4. Tragen Sie bei "Location" `https://www.activiti.org/designer/update` ein
+   5. Bestätigen Sie per Klick auf "Add"
+   6. Wählen Sie die eben hinzugefügte Seite über "Work with" aus (1), wählen Sie das einzige verfügbare Plugin aus (2) und Klicken Sie auf Next (3): 
+      ![eclipse-select-plugin](./manual-resources/eclipse-select-plugin.png)
+   7. Folgen Sie dem Rest des Wizards
+5. Erstellen Sie eine Kopie dieses Repositories, z. B. über die "Fork"-Funktion von GitHub.
+6. Klonen Sie die erstellte Kopie auf Ihren Arbeitsrechner und wechseln Sie in das entsprechende Verzeichnis.
+
+
+### Vorlage auf Ihren Prozess anpassen
+
+1. Entscheiden Sie sich für die ID Ihres Prozesses. Vermeiden Sie Sonderzeichen. Wir empfehlen, Kunden- und Prozessname im camelCase aneinander zu reihen, z. B. `musterstadtBeispielBeantragen`.
+2. Benennen Sie die Datei `models/customerNameProcessName.bpmn` entsprechend um. z. B. `models/musterstadtBeispielBeantragen.bpmn`
+3. Benennen Sie das Verzeichnis `scripts/processIdHere` ebenfalls entsprechend um.
+
+
+
+# TODO - Dinge die noch in die Anleitung an der richtigen Stelle aufgenommen werden müssen
+- Unit-Tests laufen lassen
+- ValidFormSpecification anpassen
