@@ -1,3 +1,3 @@
 Welcome to the ozghub-process-template wiki!
 
-- [Manual (German language)](./manual-de.md)
+- [Manual (in German)](manual-de)
