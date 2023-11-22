@@ -36,10 +36,19 @@ Weniger technisch versierte Personen werden wahrscheinlich mehr Erfolg finden, i
 
 ### Vorlage auf Ihren Prozess anpassen
 
-1. Entscheiden Sie sich für die ID Ihres Prozesses. Vermeiden Sie Sonderzeichen. Wir empfehlen, Kunden- und Prozessname im camelCase aneinander zu reihen, z. B. `musterstadtBeispielBeantragen`.
-2. Benennen Sie die Datei `models/customerNameProcessName.bpmn` entsprechend um. z. B. `models/musterstadtBeispielBeantragen.bpmn`
-3. Benennen Sie das Verzeichnis `scripts/processIdHere` ebenfalls entsprechend um.
-
+1. Hinweis: Öffnen Sie noch nicht Ihre IDE, da noch Projektdateien angepasst werden müssen.)
+2. Entscheiden Sie sich für die ID Ihres Prozesses. Vermeiden Sie Sonderzeichen. Wir empfehlen, Kunden- und Prozessname im camelCase aneinander zu reihen, z. B. `musterstadtBeispielBeantragen`.
+3. Benennen Sie die Datei `models/customerNameProcessName.bpmn` entsprechend um. z. B. `models/musterstadtBeispielBeantragen.bpmn`
+4. Benennen Sie das Verzeichnis `scripts/processIdHere` ebenfalls entsprechend um.
+5. Passen Sie die Datei `README.md` so an, dass Sie Ihren Prozess (und nicht mehr die Prozess-Vorlage) beschreibt.
+6. Ändern Sie den Projektnamen von IntelliJ, indem Sie ihn in der Datei `.idea/.name` auf ihre Prozess-ID setzen.
+7. Passen Sie den Namen (Attribut `rootProject.name`) ebenfalls in der Datei `settings.gradle` auf ihre Prozess-ID an.
+8. Initialisieren Sie das "Commons Submodule". Dies ist ein [separates Git-Repository](https://github.com/OZG-Hub/serviceportale-commons), welches in Ihr Projekt eingebunden wurde und Funktionen beinhaltet, welche in vielen unterschiedlichen OZG-Hub-Prozessen benötigt werden können. Technisch wird es als [git submodule](https://git-scm.com/book/en/v2/Git-Tools-Submodules) eingebunden. 
+   ```bash
+   git submodule update --init --recursive
+   ```
+9. Commiten Sie Ihre Anpassungen, z. B. mit der Commit-Message `Fill placeholders from template files with project-specific config`.
+10. Sie können nun Ihre IDE öffnen.
 
 
 # TODO - Dinge die noch in die Anleitung an der richtigen Stelle aufgenommen werden müssen
