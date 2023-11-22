@@ -21,14 +21,14 @@ Weniger technisch versierte Personen werden wahrscheinlich mehr Erfolg finden, i
 3. Installieren Sie die IDE [Eclipse](https://www.eclipse.org/downloads/).
 4. Installieren Sie das `Activiti Plugin`
    1. Öffnen Sie das Menü für neue Software:
-      ![img.png](manual-resources/eclipse-add-software.png)
+      !["Help", dann "Install new Software"](manual-resources/eclipse-add-software.png)
    2. Wählen Sie "Add":
-      ![eclipse-add-source](./manual-resources/eclipse-add-source.png)
+      !["Add" Button in der rechten oberen Hälfte des Fensters](./manual-resources/eclipse-add-source.png)
    3. Tragen Sie als "Name" einen beliebigen passenden Wert ein. Wir verwenden "Activiti"
    4. Tragen Sie bei "Location" `https://www.activiti.org/designer/update` ein
    5. Bestätigen Sie per Klick auf "Add"
-   6. Wählen Sie die eben hinzugefügte Seite über "Work with" aus (1), wählen Sie das einzige verfügbare Plugin aus (2) und Klicken Sie auf Next (3): 
-      ![eclipse-select-plugin](./manual-resources/eclipse-select-plugin.png)
+   6. Wählen Sie die eben hinzugefügte Seite über "Work with" aus (1), wählen Sie das einzige verfügbare Plugin aus (2) und klicken Sie auf Next (3): 
+      !["Work with" links oben, Auswahl des Plugins in der Checkbox-Liste](./manual-resources/eclipse-select-plugin.png)
    7. Folgen Sie dem Rest des Wizards
 5. Erstellen Sie eine Kopie dieses Repositories, z. B. über die "Fork"-Funktion von GitHub.
 6. Klonen Sie die erstellte Kopie auf Ihren Arbeitsrechner und wechseln Sie in das entsprechende Verzeichnis.
