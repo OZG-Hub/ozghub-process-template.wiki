@@ -39,7 +39,8 @@ Weniger technisch versierte Personen werden wahrscheinlich mehr Erfolg finden, i
 1. Hinweis: Öffnen Sie noch nicht Ihre IDE, da noch Projektdateien angepasst werden müssen.)
 2. Entscheiden Sie sich für die ID Ihres Prozesses. Vermeiden Sie Sonderzeichen. Wir empfehlen, Kunden- und Prozessname im camelCase aneinander zu reihen, z. B. `musterstadtBeispielBeantragen`.
 3. Benennen Sie die Datei `models/customerNameProcessName.bpmn` entsprechend um. z. B. `models/musterstadtBeispielBeantragen.bpmn`
-4. Benennen Sie das Verzeichnis `scripts/processIdHere` ebenfalls entsprechend um.
+4. Benennen Sie das Verzeichnis `scripts/processIdHere` ebenfalls entsprechend.
+   Ändern Sie die package-Namen innerhalb der Script-Dateien in diesem Verzeichnis.
 5. Passen Sie die Datei `README.md` so an, dass Sie Ihren Prozess (und nicht mehr die Prozess-Vorlage) beschreibt.
 6. Ändern Sie den Projektnamen von IntelliJ, indem Sie ihn in der Datei `.idea/.name` auf ihre Prozess-ID setzen.
 7. Passen Sie den Namen (Attribut `rootProject.name`) ebenfalls in der Datei `settings.gradle` auf ihre Prozess-ID an.
@@ -48,7 +49,25 @@ Weniger technisch versierte Personen werden wahrscheinlich mehr Erfolg finden, i
    git submodule update --init --recursive
    ```
 9. Commiten Sie Ihre Anpassungen, z. B. mit der Commit-Message `Fill placeholders from template files with project-specific config`.
-10. Sie können nun Ihre IDE öffnen.
+10. Öffnen Sie nun das Projekt mit Ihren IDEs IntelliJ und Eclipse
+11. Wenn Sie die Datei `models/ihreProzessId.bpmn` in Eclipse öffnen müssten Sie in der oberen Bildschirmhälfte das Prozessmodell als BPMN-Diagramm und in der unteren Bildschirmhälfte einen Tab `Properties` sehen.
+    **TODO: BILD EINFÜGEN WENN PROZESSMODELL FERTIG IST**
+    - Falls Sie die BPMN-Grafik nicht sehen, prüfen Sie bitte, ob das Activiti Plugin korrekt installiert wurde.
+    - Falls Sie den `Properties`-Tab nicht sehen, aktivieren Sie diesen bitte über: `Window` (auf der Menüleiste) → `Show View` → `Other` → `General` → `Properties`
+12. Klicken Sie auf eine weiße Fläche im Prozess um im `Properties` Tab die Properties des gesamten Prozessmodells anzuzeigen:
+    ![Properties des Prozesses](manual-resources%2Fprocess-properties.png)
+    1. Tauschen Sie, im Attribut `Id`, `MANDANTENID` durch die ID Ihres Mandanten auf dem OZG-Hub aus. 
+       **TODO: ERGÄNZEN, VON WO MAN DIE MANDANTEN-ID BEKOMMT**
+    2. Tauschen Sie, im Attribut `Id`, den Text `customerNameProcessNameAllCamelCase` durch Ihre Prozess-ID aus
+    3. Tauschen Sie Text im Attribut `Name` durch den anzuzeigenden Prozessnamen aus.
+       Dieser Text wird den Prozessnutzern an mehreren Stellen angezeigt.
+       Leerzeichen und Sonderzeichen sind möglich.
+       Gute Prozessnamen sind treffend, kurz, prägnant und verständlich, zum Beispiel: `Hund anmelden`, `SEPA-Lastschriftmandat einrichten` oder `Open-Air Veranstaltung ankündigen`.
+13. Falls Ihr Prozess Prozessparameter nutzt, befolgen Sie diese Schritte:
+    1. Lassen Sie diese Parameter im *Jesaja* System eintragen. **TODO: Hinschreiben, wie das geht. Woran wendet man sich?**
+    2. Ergänzen Sie in der Datei `scripts/processId/readProcessParameters.groovy` ihre Parameter in der Liste `expectedParameters`.
+    3. Fügen Sie in der gleichen Datei (am entsprechenden TODO-Marker) weitere Checks ein, welche die Korrektheit der Prozessparameterwerte prüft.
+       Geben Sie hilfreiche Fehlermeldungen aus, falls die Nutzer einen Fehler beim Einstellen der Werte gemacht haben.
 
 
 # TODO - Dinge die noch in die Anleitung an der richtigen Stelle aufgenommen werden müssen
