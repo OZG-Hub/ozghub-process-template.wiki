@@ -11,6 +11,9 @@ Weniger technisch versierte Personen werden wahrscheinlich mehr Erfolg finden, i
 
 ## Vorgehen zur Nutzung der Vorlage
 
+Hinweis: Diese Anleitung behandelt nur technische Schritte.
+Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in der [Dokumentation für Online-Dienste-Hersteller unter "Ablauf OZG-Hub"](https://doku.pmp.seitenbau.com/display/DFO/Ablauf+OZG-Hub#AblaufOZGHub-Zug%C3%A4ngebeantragen) zu finden. 
+
 ### Vorbedingungen
 
 1. Prüfen Sie, ob Java mindestens in der Version 17 installiert ist. Beispielsweise über
@@ -56,18 +59,20 @@ Weniger technisch versierte Personen werden wahrscheinlich mehr Erfolg finden, i
     - Falls Sie den `Properties`-Tab nicht sehen, aktivieren Sie diesen bitte über: `Window` (auf der Menüleiste) → `Show View` → `Other` → `General` → `Properties`
 12. Klicken Sie auf eine weiße Fläche im Prozess um im `Properties` Tab die Properties des gesamten Prozessmodells anzuzeigen:
     ![Properties des Prozesses](manual-resources%2Fprocess-properties.png)
-    1. Tauschen Sie, im Attribut `Id`, `MANDANTENID` durch die ID Ihres Mandanten auf dem OZG-Hub aus. 
-       **TODO: ERGÄNZEN, VON WO MAN DIE MANDANTEN-ID BEKOMMT**
+    1. Tauschen Sie, im Attribut `Id`, `MANDANTENID` durch die ID Ihres Mandanten auf dem OZG-Hub aus.
+       (Das Beantragen einer Mandanten-ID ist in der [Dokumentation unter "Ablauf OZG-Hub" → "Zugänge beantragen"](https://doku.pmp.seitenbau.com/display/DFO/Ablauf+OZG-Hub#AblaufOZGHub-Zug%C3%A4ngebeantragen)) beschrieben.
     2. Tauschen Sie, im Attribut `Id`, den Text `customerNameProcessNameAllCamelCase` durch Ihre Prozess-ID aus
     3. Tauschen Sie Text im Attribut `Name` durch den anzuzeigenden Prozessnamen aus.
        Dieser Text wird den Prozessnutzern an mehreren Stellen angezeigt.
        Leerzeichen und Sonderzeichen sind möglich.
        Gute Prozessnamen sind treffend, kurz, prägnant und verständlich, zum Beispiel: `Hund anmelden`, `SEPA-Lastschriftmandat einrichten` oder `Open-Air Veranstaltung ankündigen`.
 13. Falls Ihr Prozess Prozessparameter nutzt, befolgen Sie diese Schritte:
-    1. Lassen Sie diese Parameter im *Jesaja* System eintragen. **TODO: Hinschreiben, wie das geht. Woran wendet man sich?**
+    1. Lassen Sie diese Parameter im *Jesaja* System eintragen.
+       Nehmen Sie dazu bitte Kontakt mit den Online-Dienst-Betreuern unter ozg-hub@seitenbau.com auf.
     2. Ergänzen Sie in der Datei `scripts/processId/readProcessParameters.groovy` ihre Parameter in der Liste `expectedParameters`.
-    3. Fügen Sie in der gleichen Datei (am entsprechenden TODO-Marker) weitere Checks ein, welche die Korrektheit der Prozessparameterwerte prüft.
-       Geben Sie hilfreiche Fehlermeldungen aus, falls die Nutzer einen Fehler beim Einstellen der Werte gemacht haben.
+    3. Fügen Sie in der gleichen Datei (am Kommentar `Add additional checks for expected values`) weitere Checks ein, welche die Korrektheit der Prozessparameterwerte prüft.
+       Werfen Sie eine `IllegalStateException` mit einer hilfreichen Fehlermeldung, falls die Nutzer einen Fehler beim Einstellen der Werte gemacht haben.
+       Beispielsweise könnten Sie prüfen, ob ein Parameter `costInCent`, welcher die Antragskosten steuert, ausschließlich aus Zahlen besteht und einen positiven Wert hat.
 
 
 # TODO - Dinge die noch in die Anleitung an der richtigen Stelle aufgenommen werden müssen
