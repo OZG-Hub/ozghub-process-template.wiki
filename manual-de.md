@@ -60,7 +60,7 @@ Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in 
 12. Klicken Sie auf eine weiße Fläche im Prozess um im `Properties` Tab die Properties des gesamten Prozessmodells anzuzeigen:
     ![Properties des Prozesses](manual-resources%2Fprocess-properties.png)
     1. Tauschen Sie, im Attribut `Id`, `MANDANTENID` durch die ID Ihres Mandanten auf dem OZG-Hub aus.
-       (Das Beantragen einer Mandanten-ID ist in der [Dokumentation unter "Ablauf OZG-Hub" → "Zugänge beantragen"](https://doku.pmp.seitenbau.com/display/DFO/Ablauf+OZG-Hub#AblaufOZGHub-Zug%C3%A4ngebeantragen)) beschrieben.
+       (Das Beantragen einer Mandanten-ID ist in der [Dokumentation unter "Ablauf OZG-Hub" → "Zugänge beantragen"](https://doku.pmp.seitenbau.com/display/DFO/Ablauf+OZG-Hub#AblaufOZGHub-Zug%C3%A4ngebeantragen) beschrieben.)
     2. Tauschen Sie, im Attribut `Id`, den Text `customerNameProcessNameAllCamelCase` durch Ihre Prozess-ID aus
     3. Tauschen Sie Text im Attribut `Name` durch den anzuzeigenden Prozessnamen aus.
        Dieser Text wird den Prozessnutzern an mehreren Stellen angezeigt.
@@ -73,6 +73,48 @@ Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in 
     3. Fügen Sie in der gleichen Datei (am Kommentar `Add additional checks for expected values`) weitere Checks ein, welche die Korrektheit der Prozessparameterwerte prüft.
        Werfen Sie eine `IllegalStateException` mit einer hilfreichen Fehlermeldung, falls die Nutzer einen Fehler beim Einstellen der Werte gemacht haben.
        Beispielsweise könnten Sie prüfen, ob ein Parameter `costInCent`, welcher die Antragskosten steuert, ausschließlich aus Zahlen besteht und einen positiven Wert hat.
+14. Entscheiden Sie sich, ob Ihr Prozess eine Vorschaltseite nutzen soll.
+    Vorschaltseiten werden typischerweise eingesetzt, um über die Antragsberechtigung zu entscheiden (darf die Person überhaupt einen Antrag stellen? Ist dies der korrekte Antrag für das spezifische Problem? o.ä.). 
+    Falls Sie eine Vorschaltseite nutzen wollen, befolgen Sie die Unterpunkte: 
+    1. Passen Sie das `Name` Attribut (im Reiter `General`) der Vorschaltseite an.
+       Dieser Name wird den Nutzern als Formulartitel angezeigt.
+       Gut geeignet ist z. B. der Name Ihres Prozesses.
+       Sonderzeichen und Leerzeichen sind möglich.
+    2. Ersetzen Sie den Text `MandantId` im Attribut `Form key` (im Reiter `Main config`) durch Ihre Mandanten-ID.
+    3. Ersetzen Sie den Text `CustomerName` im Attribut `Form key` (im Reiter `Main config`) durch Ihre Kundennamen (z. B. `StadtMusterstadt`).
+       Verwenden Sie keine Sonderzeichen oder Leerzeichen.
+    4. Ersetzen Sie den Text `ProcessName` im Attribut `Form key` (im Reiter `Main config`) durch Ihre Prozess-ID (z. B. `BeispielBeantragen`).
+       Verwenden Sie keine Sonderzeichen oder Leerzeichen.
+    5. Benennen Sie die Datei `forms/CustomerName_ProcessName_PreliminaryForm-v1.0-de.json` entsprechend Ihres eben genannten Kunden- und Prozessnamens um.
+    6. Öffen Sie die eben umbenannte Datei und passen Sie `MandantId`, `CustomerName` und `ProcessName` im Attribut `id` ebenfalls an.
+    7. Bearbeiten Sie das Formular (siehe dazu [den Abschnitt "Formulare bearbeiten"](#formulare-bearbeiten)) und fügen Sie Felder ein, die auf der Vorschaltseite abgefragt werden sollen.
+    8. Falls auf Ihrer Vorschaltseite komplexe Validierungen durchgeführt werden sollen, welche den Funktionsumfang der Formular-Engine übersteigen, öffnen Sie die Datei `scripts/processIdHere/validatePreliminaryForm.groovy` und ergänzen Sie Ihre Validierungen.
+15. Falls Sie keine Vorschaltseite nutzen wollen, befolgen Sie diese Unterpunkte:
+    1. Entfernen Sie die Schritte `Vorschaltseite`, `Vorschaltseite validieren` und das dem folgende `Exclusive Gateway` (dargestellt durch ein `X` in einem Viereck.)
+    2. Löschen Sie die Datei `forms/CustomerName_ProcessName_PreliminaryForm-v1.0-de.json`
+16. 
+
+### Formulare bearbeiten
+
+OZG-Hub Formulare werden als JSON-Dateien im Verzeichnis `forms` gespeichert.
+Es ist also möglich, diese mit einem Texteditor zu bearbeiten, falls Sie das entsprechende JSON-Schema kennen.
+Dieses ist in der [Dokumentation unter "Aufbau eines Formulars"](https://doku.pmp.seitenbau.com/display/DFO/Aufbau+eines+Formulars) beschrieben.
+
+Einfacher ist jedoch die Bearbeitung mit dem grafischen Editor.
+Sie starten diesen über folgenden gradle-Befehlt:
+
+```bash
+./gradlew -Pport=54321 startLocalHttpServer # launch formdesigner
+```
+
+Dabei wird ein lokaler Server gestartet, der auf den Port `54321` hört.
+Rufen Sie anschließend http://127.0.0.1:54321/ auf.
+Hier finden Sie nun alle, im Unterorder `forms` verfügbaren, Formulare und einen Button um den Server zu beenden.
+Wenn Sie ein Formular auswählen wird dies an den Formulardesigner des OZG-Hub-Dev-Systems übertragen, um dort bearbeitet zu werden.
+Die Verwendung des Formulardesigners ist nicht Bestandteil dieser Anleitung, kann aber [Dokumentation für Online-Dienste-Hersteller unter "Formulardesigner"](https://doku.pmp.seitenbau.com/display/DFO/Formulardesigner) eingesehen werden.
+
+Durch einen Klick auf `Speichern und Beenden` (oder nur `Speichern`) wird die Formulardefinition wieder an ihren lokalen Server übertragen, welcher diese anschließend im `forms` Verzeichnis abspeichert.
+Um die Änderungen im git-Versionsverlauf nachvollziehen zu können, empfehlen wir dringend die Datei anschließend von Ihrer IDE auto-formattieren zu lassen.
 
 
 # TODO - Dinge die noch in die Anleitung an der richtigen Stelle aufgenommen werden müssen
