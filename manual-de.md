@@ -92,7 +92,27 @@ Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in 
 15. Falls Sie keine Vorschaltseite nutzen wollen, befolgen Sie diese Unterpunkte:
     1. Entfernen Sie die Schritte `Vorschaltseite`, `Vorschaltseite validieren` und das dem folgende `Exclusive Gateway` (dargestellt durch ein `X` in einem Viereck.)
     2. Löschen Sie die Datei `forms/CustomerName_ProcessName_PreliminaryForm-v1.0-de.json`
-16. 
+16. Passen Sie das Antragsformular an:
+    1. Passen Sie das `Name` Attribut (im Reiter `General`) des Antragsformulars an.
+       Dieser Name wird den Nutzern als Formulartitel angezeigt.
+       Gut geeignet ist z. B. der Name Ihres Prozesses.
+       Sonderzeichen und Leerzeichen sind möglich.
+    2. Ersetzen Sie den Text `MandantId` im Attribut `Form key` (im Reiter `Main config`) durch Ihre Mandanten-ID.
+    3. Ersetzen Sie den Text `CustomerName` im Attribut `Form key` (im Reiter `Main config`) durch Ihre Kundennamen (z. B. `StadtMusterstadt`).
+       Verwenden Sie keine Sonderzeichen oder Leerzeichen.
+    4. Ersetzen Sie den Text `ProcessName` im Attribut `Form key` (im Reiter `Main config`) durch Ihre Prozess-ID (z. B. `BeispielBeantragen`).
+       Verwenden Sie keine Sonderzeichen oder Leerzeichen.
+    5. Benennen Sie die Datei `forms/CustomerName_ProcessName_ApplicantForm-v1.0-de.json` entsprechend Ihres eben genannten Kunden- und Prozessnamens um.
+    6. Öffen Sie die eben umbenannte Datei und passen Sie `MandantId`, `CustomerName` und `ProcessName` im Attribut `id` ebenfalls an.
+    7. Bearbeiten Sie das Formular (siehe dazu [den Abschnitt "Formulare bearbeiten"](#formulare-bearbeiten)) und fügen Sie Felder ein, vom Nutzer abgefragt werden sollen.
+       Achten Sie darauf, das fachlich korrekte Vertrauensniveau zu wählen.
+       Mehr Informationen dazu finden Sie in [der Dokumentation unter "Vertrauensniveaus"](https://doku.pmp.seitenbau.com/display/DFO/Vertrauensniveaus).
+    8. Nutzen Sie eine Vorschaltseite?
+       - Falls **Ja**, sind keine weiteren Schritte notwendig.
+       - Falls **Nein:**
+         Entfernen Sie die Schaltflächen `Zurück` (im Formular ganz unten), da diese zum Zurückkehren zur Vorschaltseite bestimmt ist:
+         ![formdesigner-remove-custom-button.png](manual-resources%2Fformdesigner-remove-custom-button.png)
+         Entfernen Sie anschließend im Prozessmodell das *Exclusive Gateway*, welches dem Antragsformular folgt, die Verbindungen, welche mit `"Weiter"` und `"Zurück"` beschriftet sind und verbinden Sie das Antragsformular direkt mit dem nächsten Schritt "Formular validieren".
 
 ### Formulare bearbeiten
 
