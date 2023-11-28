@@ -86,7 +86,7 @@ Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in 
     4. Ersetzen Sie den Text `ProcessName` im Attribut `Form key` (im Reiter `Main config`) durch Ihre Prozess-ID (z. B. `BeispielBeantragen`).
        Verwenden Sie keine Sonderzeichen oder Leerzeichen.
     5. Benennen Sie die Datei `forms/CustomerName_ProcessName_PreliminaryForm-v1.0-de.json` entsprechend Ihres eben genannten Kunden- und Prozessnamens um.
-    6. Öffen Sie die eben umbenannte Datei und passen Sie `MandantId`, `CustomerName` und `ProcessName` im Attribut `id` ebenfalls an.
+    6. Öffnen Sie die eben umbenannte Datei in einem Texteditor und passen Sie `MandantId`, `CustomerName` und `ProcessName` im Attribut `id` ebenfalls an.
     7. Bearbeiten Sie das Formular (siehe dazu [den Abschnitt "Formulare bearbeiten"](#formulare-bearbeiten)) und fügen Sie Felder ein, die auf der Vorschaltseite abgefragt werden sollen.
     8. Falls auf Ihrer Vorschaltseite komplexe Validierungen durchgeführt werden sollen, welche den Funktionsumfang der Formular-Engine übersteigen, öffnen Sie die Datei `scripts/processIdHere/validatePreliminaryForm.groovy` und ergänzen Sie Ihre Validierungen.
 15. Falls Sie keine Vorschaltseite nutzen wollen, befolgen Sie diese Unterpunkte:
@@ -103,7 +103,7 @@ Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in 
     4. Ersetzen Sie den Text `ProcessName` im Attribut `Form key` (im Reiter `Main config`) durch Ihre Prozess-ID (z. B. `BeispielBeantragen`).
        Verwenden Sie keine Sonderzeichen oder Leerzeichen.
     5. Benennen Sie die Datei `forms/CustomerName_ProcessName_ApplicantForm-v1.0-de.json` entsprechend Ihres eben genannten Kunden- und Prozessnamens um.
-    6. Öffen Sie die eben umbenannte Datei und passen Sie `MandantId`, `CustomerName` und `ProcessName` im Attribut `id` ebenfalls an.
+    6. Öffnen Sie die eben umbenannte Datei in einem Texteditor und passen Sie `MandantId`, `CustomerName` und `ProcessName` im Attribut `id` ebenfalls an.
     7. Bearbeiten Sie das Formular (siehe dazu [den Abschnitt "Formulare bearbeiten"](#formulare-bearbeiten)) und fügen Sie Felder ein, vom Nutzer abgefragt werden sollen.
        Achten Sie darauf, das fachlich korrekte Vertrauensniveau zu wählen.
        Mehr Informationen dazu finden Sie in [der Dokumentation unter "Vertrauensniveaus"](https://doku.pmp.seitenbau.com/display/DFO/Vertrauensniveaus).
@@ -113,6 +113,21 @@ Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in 
          Entfernen Sie die Schaltflächen `Zurück` (im Formular ganz unten), da diese zum Zurückkehren zur Vorschaltseite bestimmt ist:
          ![formdesigner-remove-custom-button.png](manual-resources%2Fformdesigner-remove-custom-button.png)
          Entfernen Sie anschließend im Prozessmodell das *Exclusive Gateway*, welches dem Antragsformular folgt, die Verbindungen, welche mit `"Weiter"` und `"Zurück"` beschriftet sind und verbinden Sie das Antragsformular direkt mit dem nächsten Schritt "Formular validieren".
+    9. Falls in Ihrem Formular komplexe Validierungen durchgeführt werden sollen, welche den Funktionsumfang der Formular-Engine übersteigen, öffnen Sie die Datei `scripts/processIdHere/validateForm.groovy` und ergänzen Sie Ihre Validierungen.
+17. Passen Sie die Zusammenfassungsseite an:
+    1. Passen Sie das `Name` Attribut (im Reiter `General`) des Zusammenfassung-Formulars an.
+       Dieser Name wird den Nutzern als Formulartitel angezeigt.
+       Gut geeignet ist z. B. der Name Ihres Prozesses, gefolgt von ` - Zusammenfassung`.
+       Sonderzeichen und Leerzeichen sind möglich.
+    2. Ersetzen Sie den Text `MandantId` im Attribut `Form key` (im Reiter `Main config`) durch Ihre Mandanten-ID.
+    3. Ersetzen Sie den Text `CustomerName` im Attribut `Form key` (im Reiter `Main config`) durch Ihre Kundennamen (z. B. `StadtMusterstadt`).
+       Verwenden Sie keine Sonderzeichen oder Leerzeichen.
+    4. Ersetzen Sie den Text `ProcessName` im Attribut `Form key` (im Reiter `Main config`) durch Ihre Prozess-ID (z. B. `BeispielBeantragen`).
+       Verwenden Sie keine Sonderzeichen oder Leerzeichen.
+    5. Benennen Sie die Datei `forms/CustomerName_ProcessName_SummaryForm-v1.0-de.json` entsprechend Ihres eben genannten Kunden- und Prozessnamens um.
+    6. Öffnen Sie die eben umbenannte Datei in einem Texteditor und passen Sie `MandantId`, `CustomerName` und `ProcessName` im Attribut `id` ebenfalls an.
+    7. Öffnen Sie das Zusammenfassung-Formular (siehe dazu [den Abschnitt "Formulare bearbeiten"](#formulare-bearbeiten)).
+       Bearbeiten Sie die "Schaltflächen" (im Formular ganz unten) und passen Sie dort beim `continue` Button die Attribute `Bezeichnung` und `Hilfetext` Ihrem Prozess entsprechend an. 
 
 ### Formulare bearbeiten
 
