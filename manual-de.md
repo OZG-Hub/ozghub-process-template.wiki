@@ -127,7 +127,18 @@ Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in 
     5. Benennen Sie die Datei `forms/CustomerName_ProcessName_SummaryForm-v1.0-de.json` entsprechend Ihres eben genannten Kunden- und Prozessnamens um.
     6. Öffnen Sie die eben umbenannte Datei in einem Texteditor und passen Sie `MandantId`, `CustomerName` und `ProcessName` im Attribut `id` ebenfalls an.
     7. Öffnen Sie das Zusammenfassung-Formular (siehe dazu [den Abschnitt "Formulare bearbeiten"](#formulare-bearbeiten)).
-       Bearbeiten Sie die "Schaltflächen" (im Formular ganz unten) und passen Sie dort beim `continue` Button die Attribute `Bezeichnung` und `Hilfetext` Ihrem Prozess entsprechend an. 
+       Bearbeiten Sie die "Schaltflächen" (im Formular ganz unten) und passen Sie dort beim `continue` Button die Attribute `Bezeichnung` und `Hilfetext` Ihrem Prozess entsprechend an.
+18. Sollen die antragstellenden Personen bezahlen, bevor der Antrag an die zuständige Stelle übermittelt wird?
+    - Falls **Ja**:
+      1. Prüfen Sie, welchen Bezahldienstleister Sie einsetzen (möchten) und organisieren Sie ggf. die benötigten Konfigurationsdaten.
+         Die unterstützten Bezahldienstleister finden Sie [in der Dokumentation unter "paymentConfig"](https://doku.pmp.seitenbau.com/display/DFO/paymentConfig).
+      2. Öffnen Sie die Datei `scripts/processIdHere/setupPayment.groovy` in Ihrer IDE und ersetzen Sie die dortigen Platzhalter durch Ihre Werte.
+         Wir empfehlen [Prozessparameter](https://doku.pmp.seitenbau.com/display/DFO/OZG-Hub+Prozessparameter) für die Konfiguration zu verwenden, da dies eine spätere Änderung ohne neues Deployment des Prozesses ermöglicht.
+         Achten Sie darauf, die Datei `scripts/processIdHere/readProcessParameters.groovy` anzupassen, falls Sie neue Prozessparameter einführen. 
+    - Falls **Nein (Keine Bezahlung)**:
+      1. Entfernen Sie im Prozessmodell die Schritte `Bezahlung konfigurieren` und `Bezahlung`
+      2. Setzen Sie die ausgehende Verbindung des *Exclusive Gateways* so, dass es direkt mit dem nächsten Schritt `PDF generieren` verbunden ist.
+      3. Löschen Sie die Datei `scripts/processIdHere/setupPayment.groovy`
 
 ### Formulare bearbeiten
 
