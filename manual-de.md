@@ -16,6 +16,19 @@ Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in 
 
 ### Vorbedingungen
 
+#### Organisatorisch
+
+- Die Antragsdaten werden über das [FIT-Connect](https://docs.fitko.de/fit-connect/docs/) verschickt.
+  - Daher benötigen Sie entsprechend eine `fitConnectClientId`, ein `fitConnectClientSecret` und eine `fitConnectDestinationId`.
+    Für die Testumgebung können diese im [Self-Service-Portal](https://portal.auth-testing.fit-connect.fitko.dev/login) erstellt werden. 
+  - Des Weiteren benötigen Sie fachspezifische Daten:
+    Einen `serviceName`, `serviceIdentifier`,  `mimeType` und eine `schemaUrl`.
+    Bitte erkundigen Sie sich bei der Landesredaktion, bzw. den Entwicklern des Fachverfahrens zu diesen.
+- Falls Sie die Bezahlfunktion nutzen möchten, benötigen Sie entsprechende Konfigurationsdaten, die Sie von den jeweiligen Bezahldienstleistern erhalten.
+  Die unterstützten Bezahldienstleister finden Sie [in der Dokumentation unter "paymentConfig"](https://doku.pmp.seitenbau.com/display/DFO/paymentConfig).
+
+#### Softwareseitig
+
 1. Prüfen Sie, ob Java mindestens in der Version 17 installiert ist. Beispielsweise über
    ```bash
    java --version
@@ -39,7 +52,7 @@ Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in 
 
 ### Vorlage auf Ihren Prozess anpassen
 
-1. Hinweis: Öffnen Sie noch nicht Ihre IDE, da noch Projektdateien angepasst werden müssen.)
+1. Hinweis: Öffnen Sie noch nicht Ihre IDE, da noch Projektdateien angepasst werden müssen.
 2. Entscheiden Sie sich für die ID Ihres Prozesses. Vermeiden Sie Sonderzeichen. Wir empfehlen, Kunden- und Prozessname im camelCase aneinander zu reihen, z. B. `musterstadtBeispielBeantragen`.
 3. Benennen Sie die Datei `models/customerNameProcessName.bpmn` entsprechend um. z. B. `models/musterstadtBeispielBeantragen.bpmn`
 4. Benennen Sie das Verzeichnis `scripts/processIdHere` ebenfalls entsprechend.
@@ -58,7 +71,7 @@ Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in 
     - Falls Sie die BPMN-Grafik nicht sehen, prüfen Sie bitte, ob das Activiti Plugin korrekt installiert wurde.
     - Falls Sie den `Properties`-Tab nicht sehen, aktivieren Sie diesen bitte über: `Window` (auf der Menüleiste) → `Show View` → `Other` → `General` → `Properties`
 12. Klicken Sie auf eine weiße Fläche im Prozess um im `Properties` Tab die Properties des gesamten Prozessmodells anzuzeigen:
-    ![Properties des Prozesses](manual-resources%2Fprocess-properties.png)
+    ![Properties des Prozesses](manual-resources/process-properties.png)
     1. Tauschen Sie, im Attribut `Id`, `MANDANTENID` durch die ID Ihres Mandanten auf dem OZG-Hub aus.
        (Das Beantragen einer Mandanten-ID ist in der [Dokumentation unter "Ablauf OZG-Hub" → "Zugänge beantragen"](https://doku.pmp.seitenbau.com/display/DFO/Ablauf+OZG-Hub#AblaufOZGHub-Zug%C3%A4ngebeantragen) beschrieben.)
     2. Tauschen Sie, im Attribut `Id`, den Text `customerNameProcessNameAllCamelCase` durch Ihre Prozess-ID aus
@@ -111,7 +124,7 @@ Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in 
        - Falls **Ja**, sind keine weiteren Schritte notwendig.
        - Falls **Nein:**
          Entfernen Sie die Schaltflächen `Zurück` (im Formular ganz unten), da diese zum Zurückkehren zur Vorschaltseite bestimmt ist:
-         ![formdesigner-remove-custom-button.png](manual-resources%2Fformdesigner-remove-custom-button.png)
+         ![formdesigner-remove-custom-button.png](manual-resources/formdesigner-remove-custom-button.png)
          Entfernen Sie anschließend im Prozessmodell das *Exclusive Gateway*, welches dem Antragsformular folgt, die Verbindungen, welche mit `"Weiter"` und `"Zurück"` beschriftet sind und verbinden Sie das Antragsformular direkt mit dem nächsten Schritt "Formular validieren".
     9. Falls in Ihrem Formular komplexe Validierungen durchgeführt werden sollen, welche den Funktionsumfang der Formular-Engine übersteigen, öffnen Sie die Datei `scripts/processIdHere/validateForm.groovy` und ergänzen Sie Ihre Validierungen.
 17. Passen Sie die Zusammenfassungsseite an:
@@ -139,6 +152,13 @@ Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in 
       1. Entfernen Sie im Prozessmodell die Schritte `Bezahlung konfigurieren` und `Bezahlung`
       2. Setzen Sie die ausgehende Verbindung des *Exclusive Gateways* so, dass es direkt mit dem nächsten Schritt `PDF generieren` verbunden ist.
       3. Löschen Sie die Datei `scripts/processIdHere/setupPayment.groovy`
+19. Passen Sie den Datentransfer an Fit-Connect an:
+    1. Öffnen Sie `scripts/processIdHere/prepareFitConntectTransfer.groovy` in Ihrer IDE und befüllen Sie die Variable `fitConnectPayload` mit einem Ihrem Fachverfahren entsprechenden Wert.
+    2. Prüfen Sie, ob die vorgeschlagene Logik zum Ermitteln der Anhänge (d.h. das Setzen der Variable `fitConnectAttachments`) in Ihrem Fachkontext sinnvoll ist.
+       Falls nicht, ändern Sie diese ab.
+    3. Passen Sie die Properties des `Daten an FIT-Connect senden` Servicetasks an:
+       ![img.png](manual-resources/process-edit-fitconnect-properties.png)
+       Alle Properties sind [in der Dokumentation unter "Einreichungen bei FIT-Connect"](https://doku.pmp.seitenbau.com/display/DFO/Einreichungen+bei+FIT-Connect) gelistet.
 
 ### Formulare bearbeiten
 
@@ -160,7 +180,7 @@ Wenn Sie ein Formular auswählen wird dies an den Formulardesigner des OZG-Hub-D
 Die Verwendung des Formulardesigners ist nicht Bestandteil dieser Anleitung, kann aber [Dokumentation für Online-Dienste-Hersteller unter "Formulardesigner"](https://doku.pmp.seitenbau.com/display/DFO/Formulardesigner) eingesehen werden.
 
 Durch einen Klick auf `Speichern und Beenden` (oder nur `Speichern`) wird die Formulardefinition wieder an ihren lokalen Server übertragen, welcher diese anschließend im `forms` Verzeichnis abspeichert.
-Um die Änderungen im git-Versionsverlauf nachvollziehen zu können, empfehlen wir dringend die Datei anschließend von Ihrer IDE auto-formattieren zu lassen.
+Um die Änderungen im git-Versionsverlauf nachvollziehen zu können, empfehlen wir dringend die Datei anschließend von Ihrer IDE auto-formatieren zu lassen.
 
 
 # TODO - Dinge die noch in die Anleitung an der richtigen Stelle aufgenommen werden müssen
