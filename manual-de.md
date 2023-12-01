@@ -67,7 +67,7 @@ Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in 
 9. Commiten Sie Ihre Anpassungen, z. B. mit der Commit-Message `Fill placeholders from template files with project-specific config`.
 10. Öffnen Sie nun das Projekt mit Ihren IDEs IntelliJ und Eclipse
 11. Wenn Sie die Datei `models/ihreProzessId.bpmn` in Eclipse öffnen müssten Sie in der oberen Bildschirmhälfte das Prozessmodell als BPMN-Diagramm und in der unteren Bildschirmhälfte einen Tab `Properties` sehen.
-    **TODO: BILD EINFÜGEN WENN PROZESSMODELL FERTIG IST**
+    ![img.png](manual-resources/eclipse-ui.png)
     - Falls Sie die BPMN-Grafik nicht sehen, prüfen Sie bitte, ob das Activiti Plugin korrekt installiert wurde.
     - Falls Sie den `Properties`-Tab nicht sehen, aktivieren Sie diesen bitte über: `Window` (auf der Menüleiste) → `Show View` → `Other` → `General` → `Properties`
 12. Klicken Sie auf eine weiße Fläche im Prozess um im `Properties` Tab die Properties des gesamten Prozessmodells anzuzeigen:
@@ -161,6 +161,9 @@ Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in 
        Alle Properties sind [in der Dokumentation unter "Einreichungen bei FIT-Connect"](https://doku.pmp.seitenbau.com/display/DFO/Einreichungen+bei+FIT-Connect) gelistet.
 20. Passen Sie die Nachricht an das Nutzerkonto Bund der antragstellenden Person an, indem Sie die beiden Platzhalter im `Nachricht an Nutzerkonto Bund schicken` durch Ihre Werte ersetzen:
     ![img.png](manual-resources/process-edit-nutzerkonto-bund-message.png)
+21. Passen Sie die Abschlussseite an:
+    Ersetzen Sie den Platzhalter im Attribut `Name` (im Reiter `General`)
+    Ersetzen Sie den Platzhalter für die nächsten Schritte im Attribut `Documentation` (im Reiter `Documentation`).
 
 ### Formulare bearbeiten
 
@@ -184,7 +187,13 @@ Die Verwendung des Formulardesigners ist nicht Bestandteil dieser Anleitung, kan
 Durch einen Klick auf `Speichern und Beenden` (oder nur `Speichern`) wird die Formulardefinition wieder an ihren lokalen Server übertragen, welcher diese anschließend im `forms` Verzeichnis abspeichert.
 Um die Änderungen im git-Versionsverlauf nachvollziehen zu können, empfehlen wir dringend die Datei anschließend von Ihrer IDE auto-formatieren zu lassen.
 
+### Prozess deployen und testen
 
-# TODO - Dinge die noch in die Anleitung an der richtigen Stelle aufgenommen werden müssen
-- Unit-Tests laufen lassen
+TODO:
 - ValidFormSpecification anpassen
+- Unit-Tests laufen lassen
+
+### Prozess veröffentlichen
+
+TODO
+
