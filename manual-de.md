@@ -159,6 +159,8 @@ Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in 
     3. Passen Sie die Properties des `Daten an FIT-Connect senden` Servicetasks an:
        ![img.png](manual-resources/process-edit-fitconnect-properties.png)
        Alle Properties sind [in der Dokumentation unter "Einreichungen bei FIT-Connect"](https://doku.pmp.seitenbau.com/display/DFO/Einreichungen+bei+FIT-Connect) gelistet.
+20. Passen Sie die Nachricht an das Nutzerkonto Bund der antragstellenden Person an, indem Sie die beiden Platzhalter im `Nachricht an Nutzerkonto Bund schicken` durch Ihre Werte ersetzen:
+    ![img.png](manual-resources/process-edit-nutzerkonto-bund-message.png)
 
 ### Formulare bearbeiten
 
