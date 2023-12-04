@@ -189,9 +189,29 @@ Um die Änderungen im git-Versionsverlauf nachvollziehen zu können, empfehlen w
 
 ### Prozess deployen und testen
 
-TODO:
-- ValidFormSpecification anpassen
-- Unit-Tests laufen lassen
+#### Unit-Tests konfigurieren und ausführen
+
+Unit-Tests sind automatisch ablaufende Schritte, welche mögliche Fehler im Prozess oder Formular aufdecken sollen.
+Diese werden als [Spock](https://spockframework.org/)-Test im Verzeichnis `tests` gespeichert.
+Als (gerne durch Sie anpassbares) Beispiel dient die Datei `tests/ExampleTest.groovy`.
+
+Des Weiteren wird die Datei `tests/ValidFormSpecification.groovy` bereitgestellt, welche für jedes Formular die Komponente `FormValidator` ausführt.
+Diese prüft typische Fehler in den Formularen, wie z. B. Feld-Referenzen auf Felder, die gar nicht vorhanden sind.
+Bitte passen Sie die Dateinamen der Formulare in der Liste `forms` an.
+Falls Sie ein weiteres Formular als die 3 Standardformulare hinzugefügt haben, ergänzen Sie diese bitte ebenfalls.
+
+Tests können auf zwei Wege gestartet werden:
+Entweder über die Konsole via gradlew:
+```bash
+./gradlew test
+```
+Dies sollte zu einer Meldung wie `BUILD SUCCESSFUL in 417ms` führen.
+Alternativ kann der Test über eine Run Configuration aus IntelliJ heraus gestartet werden:
+![img.png](manual-resources/intellij-run-tests.png)
+
+#### Prozess auf dem Dev-System deployen
+
+TODO
 
 ### Prozess veröffentlichen
 
