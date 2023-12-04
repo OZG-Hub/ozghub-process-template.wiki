@@ -209,9 +209,24 @@ Dies sollte zu einer Meldung wie `BUILD SUCCESSFUL in 417ms` führen.
 Alternativ kann der Test über eine Run Configuration aus IntelliJ heraus gestartet werden:
 ![img.png](manual-resources/intellij-run-tests.png)
 
-#### Prozess auf dem Dev-System deployen
+#### Prozess bauen und auf dem Entwicklungssystem deployen
 
-TODO
+Um für die folgenden Befehle ohne die wiederkehrende Eingabe der Zugangsdaten zu ermöglichen, bietet es sich an, diese in Shellvariablen zu speichern:
+
+```bash
+OZGH_URL="https://sgwdev.behoerden-serviceportal.de"; # Entwicklungsumgebung
+OZGH_USERNAME="TODO_USERNAME";
+OZGH_PASSWORD="TODO_PASSWORD"
+```
+
+Anschließend kann der folgende Befehl ausgeführt werden, welcher das Prozessmodell baut und es, zusammen mit den zugehörigen Formularen, auf dem System deployt.
+Dabei wird eine eventuell bereits laufende Version mit gleicher Versionsnummer überschrieben.
+(Dieses Verhalten ist während der Entwicklung meist gewünscht, um nicht unnötig viele unterschiedliche Versionen zu haben, sollte aber bei einem Live-Deployment nicht genutzt werden, da ggf. laufende Produktiv-Instanzen dadurch gelöscht werden.)
+Weitere Informationen zu den Parametern und anderen Tasks finden sich in der [Dokumentation des Gradle-Plugins zur Prozessmodellierung](https://github.com/Seitenbau/Vorlage-Prozessmodellierung-Serviceportal/blob/master/plugin.md).
+
+```bash
+./gradlew buildModel deployP deployF -Purl="$OZGH_URL" -Puser="$OZGH_USERNAME" -Ppassword="$OZGH_PASSWORD" -PduplicateProcesskeyAction="UNDEPLOY" -PversionName="v1.0-SNAPSHOT" -PdeploymentName="DeploymentFromLocalRepository"
+```
 
 ### Prozess veröffentlichen
 
