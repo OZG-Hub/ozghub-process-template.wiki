@@ -228,7 +228,23 @@ Weitere Informationen zu den Parametern und anderen Tasks finden sich in der [Do
 ./gradlew buildModel deployP deployF -Purl="$OZGH_URL" -Puser="$OZGH_USERNAME" -Ppassword="$OZGH_PASSWORD" -PduplicateProcesskeyAction="UNDEPLOY" -PversionName="v1.0-SNAPSHOT" -PdeploymentName="DeploymentFromLocalRepository"
 ```
 
+#### Prozess ausführen
+
+Nachdem der Prozess erfolgreich auf dem Entwicklungssystem deployt wurde, kann er gestartet werden.
+Die dafür notwendigen Schritte sind [in der Dokumentation für Online-Dienste-Hersteller unter "Starten von Prozessen"](https://doku.pmp.seitenbau.com/display/DFO/Starten+von+Prozessen) beschrieben.
+
+#### Logs einsehen
+
+Im Falle eines Fehlers erscheint in der Oberfläche in der Regel nur die Nachricht "Es ist ein Problem aufgetreten".
+Um genauere Informationen zur Ursache des Fehlers zu finden, müssen die Logs eingesehen werden.
+
+Dies erfolgt über einen REST-Endpunkt der jeweiligen Umgebung.
+Beschrieben ist der Endpunkt und seine Parameter in der [Dokumentation des Gradle-Plugins unter "Schnittstelle zum Lesen der Logs"](https://github.com/OZG-Hub/ozghub-prozess-gradle-plugin/blob/master/Schnittstellen.md#schnittstelle-zum-lesen-der-logs).
+
+Logs können auch ohne einen Fehler geschrieben werden, z. B. um die Antwort eines Drittsystems zu protokollieren.
+Dazu kann die [Logging-Komponente der API](https://doku.pmp.seitenbau.com/display/DFO/Prozesslogs) oder die Hilfsklasse [ServiceportalLogger](https://github.com/OZG-Hub/serviceportale-commons/blob/master/scripts/commons/serviceportal/helpers/ServiceportalLogger.groovy) verwendet werden.
+
 ### Prozess veröffentlichen
 
-TODO
+Die Schritte zum Veröffentlichen von Prozessen werden in der [Dokumentation für Online-Dienste-Hersteller unter "Livegang"](https://doku.pmp.seitenbau.com/display/DFO/Livegang) beschrieben.
 
