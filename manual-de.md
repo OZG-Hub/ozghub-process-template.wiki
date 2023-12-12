@@ -59,13 +59,14 @@ Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in 
    Ändern Sie die package-Namen innerhalb der Script-Dateien in diesem Verzeichnis.
 5. Passen Sie die Datei `README.md` so an, dass Sie Ihren Prozess (und nicht mehr die Prozess-Vorlage) beschreibt.
 6. Ändern Sie den Projektnamen von IntelliJ, indem Sie ihn in der Datei `.idea/.name` auf ihre Prozess-ID setzen.
-7. Passen Sie den Namen (Attribut `rootProject.name`) ebenfalls in der Datei `settings.gradle` auf ihre Prozess-ID an.
+7. Passen Sie, in der Datei `settings.gradle`, den Namen (Attribut `rootProject.name`) ebenfalls auf ihre Prozess-ID an.
+   Das dahinter stehende TODO-Kommentar können Sie dann auch löschen.
 8. Initialisieren Sie das "Commons Submodule". Dies ist ein [separates Git-Repository](https://github.com/OZG-Hub/serviceportale-commons), welches in Ihr Projekt eingebunden wurde und Funktionen beinhaltet, welche in vielen unterschiedlichen OZG-Hub-Prozessen benötigt werden können. Technisch wird es als [git submodule](https://git-scm.com/book/en/v2/Git-Tools-Submodules) eingebunden. 
    ```bash
    git submodule update --init --recursive
    ```
 9. Commiten Sie Ihre Anpassungen, z. B. mit der Commit-Message `Fill placeholders from template files with project-specific config`.
-10. Öffnen Sie nun das Projekt mit Ihren IDEs IntelliJ und Eclipse
+10. Öffnen Sie nun das Projekt mit Ihren IDEs *IntelliJ* und *Eclipse*.
 11. Wenn Sie die Datei `models/ihreProzessId.bpmn` in Eclipse öffnen müssten Sie in der oberen Bildschirmhälfte das Prozessmodell als BPMN-Diagramm und in der unteren Bildschirmhälfte einen Tab `Properties` sehen.
     ![img.png](manual-resources/eclipse-ui.png)
     - Falls Sie die BPMN-Grafik nicht sehen, prüfen Sie bitte, ob das Activiti Plugin korrekt installiert wurde.
@@ -79,6 +80,8 @@ Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in 
        Dieser Text wird den Prozessnutzern an mehreren Stellen angezeigt.
        Leerzeichen und Sonderzeichen sind möglich.
        Gute Prozessnamen sind treffend, kurz, prägnant und verständlich, zum Beispiel: `Hund anmelden`, `SEPA-Lastschriftmandat einrichten` oder `Open-Air Veranstaltung ankündigen`.
+    4. Speichern Sie Ihre Änderungen, indem Sie wieder in die weiße Fläche klicken und dann via `Strg + S` das Speichern auslösen.
+       Beachten Sie, dass das Plugin Ihre Änderungen nicht speichern wird, während sich der Cursor noch im Textfeld befindet.
 13. Falls Ihr Prozess Prozessparameter nutzt, befolgen Sie diese Schritte:
     1. Lassen Sie diese Parameter im *Jesaja* System eintragen.
        Nehmen Sie dazu bitte Kontakt mit den Online-Dienst-Betreuern unter ozg-hub@seitenbau.com auf.
