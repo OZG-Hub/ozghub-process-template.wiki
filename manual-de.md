@@ -228,7 +228,7 @@ Dabei wird eine eventuell bereits laufende Version mit gleicher Versionsnummer √
 Weitere Informationen zu den Parametern und anderen Tasks finden sich in der [Dokumentation des Gradle-Plugins zur Prozessmodellierung](https://github.com/Seitenbau/Vorlage-Prozessmodellierung-Serviceportal/blob/master/plugin.md).
 
 ```bash
-./gradlew buildModel deployP deployF -Purl="$OZGH_URL" -Puser="$OZGH_USERNAME" -Ppassword="$OZGH_PASSWORD" -PduplicateProcesskeyAction="UNDEPLOY" -PversionName="v1.0-SNAPSHOT" -PdeploymentName="DeploymentFromLocalRepository"
+./gradlew buildModel deployProcess deployForms -Purl="$OZGH_URL" -Puser="$OZGH_USERNAME" -Ppassword="$OZGH_PASSWORD" -PduplicateProcesskeyAction="UNDEPLOY" -PversionName="v1.0-SNAPSHOT" -PdeploymentName="DeploymentFromLocalRepository"
 ```
 
 #### Prozess ausf√ºhren
