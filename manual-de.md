@@ -128,7 +128,7 @@ Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in 
        - Falls **Nein:**
          Entfernen Sie die Schaltflächen `Zurück` (im Formular ganz unten), da diese zum Zurückkehren zur Vorschaltseite bestimmt ist:
          ![formdesigner-remove-custom-button.png](manual-resources/formdesigner-remove-custom-button.png)
-         Entfernen Sie anschließend im Prozessmodell das *Exclusive Gateway*, welches dem Antragsformular folgt, die Verbindungen, welche mit `"Weiter"` und `"Zurück"` beschriftet sind und verbinden Sie das Antragsformular direkt mit dem nächsten Schritt "Formular validieren".
+         Entfernen Sie anschließend im Prozessmodell das *Exclusive Gateway*, welches dem Antragsformular folgt, die Verbindungen, welche mit `"Weiter"` und `"Zurück"` (diese wurde eventuell bereits in einem vorherigen Schritt entfernt) beschriftet sind und verbinden Sie das Antragsformular direkt mit dem nächsten Schritt "Formular validieren".
     9. Falls in Ihrem Formular komplexe Validierungen durchgeführt werden sollen, welche den Funktionsumfang der Formular-Engine übersteigen, öffnen Sie die Datei `scripts/processIdHere/validateForm.groovy` und ergänzen Sie Ihre Validierungen.
 17. Passen Sie die Zusammenfassungsseite an:
     1. Passen Sie das `Name` Attribut (im Reiter `General`) des Zusammenfassung-Formulars an.
