@@ -66,13 +66,17 @@ Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in 
    ```bash
    git submodule update --init --recursive
    ```
-9. Commiten Sie Ihre Anpassungen, z. B. mit der Commit-Message `Fill placeholders from template files with project-specific config`.
-10. Öffnen Sie nun das Projekt mit Ihren IDEs *IntelliJ* und *Eclipse*.
-11. Wenn Sie die Datei `models/ihreProzessId.bpmn` in Eclipse öffnen müssten Sie in der oberen Bildschirmhälfte das Prozessmodell als BPMN-Diagramm und in der unteren Bildschirmhälfte einen Tab `Properties` sehen.
+9. Falls Sie Voreinstellungen für die Gradle-Plugins nutzen wollen, dann benennen Sie die Datei parameters.json.example um in parameters.json und setzen dort Ihre Default-Werte.
+   Mehrzeilige Default Werte können auch als Array (z. B. \["a","b","c"\]) gesetzt werden. \
+   Falls Sie keine Voreinstellungen nutzen wollen, dann löschen Sie die Datei parameters.json.example.
+   Dieser Schritt kann auch noch später erfolgen.
+10. Commiten Sie Ihre Anpassungen, z. B. mit der Commit-Message `Fill placeholders from template files with project-specific config`.
+11. Öffnen Sie nun das Projekt mit Ihren IDEs *IntelliJ* und *Eclipse*.
+12. Wenn Sie die Datei `models/ihreProzessId.bpmn` in Eclipse öffnen müssten Sie in der oberen Bildschirmhälfte das Prozessmodell als BPMN-Diagramm und in der unteren Bildschirmhälfte einen Tab `Properties` sehen.
     ![img.png](manual-resources/eclipse-ui.png)
     - Falls Sie die BPMN-Grafik nicht sehen, prüfen Sie bitte, ob das Activiti Plugin korrekt installiert wurde.
     - Falls Sie den `Properties`-Tab nicht sehen, aktivieren Sie diesen bitte über: `Window` (auf der Menüleiste) → `Show View` → `Other` → `General` → `Properties`
-12. Klicken Sie auf eine weiße Fläche im Prozess um im `Properties` Tab die Properties des gesamten Prozessmodells anzuzeigen:
+13. Klicken Sie auf eine weiße Fläche im Prozess um im `Properties` Tab die Properties des gesamten Prozessmodells anzuzeigen:
     ![Properties des Prozesses](manual-resources/process-properties.png)
     1. Tauschen Sie, im Attribut `Id`, `MANDANTENID` durch die ID Ihres Mandanten auf dem OZG-Hub aus.
        (Das Beantragen einer Mandanten-ID ist in der [Dokumentation unter "Ablauf OZG-Hub" → "Zugänge beantragen"](https://doku.pmp.seitenbau.com/display/DFO/Ablauf+OZG-Hub#AblaufOZGHub-Zug%C3%A4ngebeantragen) beschrieben.)
@@ -83,14 +87,14 @@ Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in 
        Gute Prozessnamen sind treffend, kurz, prägnant und verständlich, zum Beispiel: `Hund anmelden`, `SEPA-Lastschriftmandat einrichten` oder `Open-Air Veranstaltung ankündigen`.
     4. Speichern Sie Ihre Änderungen, indem Sie wieder in die weiße Fläche klicken und dann via `Strg + S` das Speichern auslösen.
        Beachten Sie, dass das Plugin Ihre Änderungen nicht speichern wird, während sich der Cursor noch im Textfeld befindet.
-13. Falls Ihr Prozess Prozessparameter nutzt, befolgen Sie diese Schritte:
+14. Falls Ihr Prozess Prozessparameter nutzt, befolgen Sie diese Schritte:
     1. Lassen Sie diese Parameter im *Jesaja* System eintragen.
        Nehmen Sie dazu bitte Kontakt mit den Online-Dienst-Betreuern unter ozg-hub@seitenbau.com auf.
     2. Ergänzen Sie in der Datei `scripts/processId/readProcessParameters.groovy` ihre Parameter in der Liste `expectedParameters`.
     3. Fügen Sie in der gleichen Datei (am Kommentar `Add additional checks for expected values`) weitere Checks ein, welche die Korrektheit der Prozessparameterwerte prüft.
        Werfen Sie eine `IllegalStateException` mit einer hilfreichen Fehlermeldung, falls die Nutzer einen Fehler beim Einstellen der Werte gemacht haben.
        Beispielsweise könnten Sie prüfen, ob ein Parameter `costInCent`, welcher die Antragskosten steuert, ausschließlich aus Zahlen besteht und einen positiven Wert hat.
-14. Entscheiden Sie sich, ob Ihr Prozess eine Vorschaltseite nutzen soll.
+15. Entscheiden Sie sich, ob Ihr Prozess eine Vorschaltseite nutzen soll.
     Vorschaltseiten werden typischerweise eingesetzt, um über die Antragsberechtigung zu entscheiden (darf die Person überhaupt einen Antrag stellen? Ist dies der korrekte Antrag für das spezifische Problem? o.ä.). 
     Falls Sie eine Vorschaltseite nutzen wollen, befolgen Sie die Unterpunkte: 
     1. Passen Sie das `Name` Attribut (im Reiter `General`) der Vorschaltseite an.
@@ -106,10 +110,10 @@ Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in 
     6. Öffnen Sie die eben umbenannte Datei in einem Texteditor und passen Sie `MandantId`, `CustomerName` und `ProcessName` im Attribut `id` ebenfalls an.
     7. Bearbeiten Sie das Formular (siehe dazu [den Abschnitt "Formulare bearbeiten"](#formulare-bearbeiten)) und fügen Sie Felder ein, die auf der Vorschaltseite abgefragt werden sollen.
     8. Falls auf Ihrer Vorschaltseite komplexe Validierungen durchgeführt werden sollen, welche den Funktionsumfang der Formular-Engine übersteigen, öffnen Sie die Datei `scripts/processIdHere/validatePreliminaryForm.groovy` und ergänzen Sie Ihre Validierungen.
-15. Falls Sie keine Vorschaltseite nutzen wollen, befolgen Sie diese Unterpunkte:
+16. Falls Sie keine Vorschaltseite nutzen wollen, befolgen Sie diese Unterpunkte:
     1. Entfernen Sie die Schritte `Vorschaltseite`, `Vorschaltseite validieren` und das dem folgende `Exclusive Gateway` (dargestellt durch ein `X` in einem Viereck.)
     2. Löschen Sie die Datei `forms/CustomerName_ProcessName_PreliminaryForm-v1.0-de.json`
-16. Passen Sie das Antragsformular an:
+17. Passen Sie das Antragsformular an:
     1. Passen Sie das `Name` Attribut (im Reiter `General`) des Antragsformulars an.
        Dieser Name wird den Nutzern als Formulartitel angezeigt.
        Gut geeignet ist z. B. der Name Ihres Prozesses.
@@ -131,7 +135,7 @@ Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in 
          ![formdesigner-remove-custom-button.png](manual-resources/formdesigner-remove-custom-button.png)
          Entfernen Sie anschließend im Prozessmodell das *Exclusive Gateway*, welches dem Antragsformular folgt, die Verbindungen, welche mit `"Weiter"` und `"Zurück"` (diese wurde eventuell bereits in einem vorherigen Schritt entfernt) beschriftet sind und verbinden Sie das Antragsformular direkt mit dem nächsten Schritt "Formular validieren".
     9. Falls in Ihrem Formular komplexe Validierungen durchgeführt werden sollen, welche den Funktionsumfang der Formular-Engine übersteigen, öffnen Sie die Datei `scripts/processIdHere/validateForm.groovy` und ergänzen Sie Ihre Validierungen.
-17. Passen Sie die Zusammenfassungsseite an:
+18. Passen Sie die Zusammenfassungsseite an:
     1. Passen Sie das `Name` Attribut (im Reiter `General`) des Zusammenfassung-Formulars an.
        Dieser Name wird den Nutzern als Formulartitel angezeigt.
        Gut geeignet ist z. B. der Name Ihres Prozesses, gefolgt von ` - Zusammenfassung`.
@@ -145,7 +149,7 @@ Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in 
     6. Öffnen Sie die eben umbenannte Datei in einem Texteditor und passen Sie `MandantId`, `CustomerName` und `ProcessName` im Attribut `id` ebenfalls an.
     7. Öffnen Sie das Zusammenfassung-Formular (siehe dazu [den Abschnitt "Formulare bearbeiten"](#formulare-bearbeiten)).
        Bearbeiten Sie die "Schaltflächen" (im Formular ganz unten) und passen Sie dort beim `continue` Button die Attribute `Bezeichnung` und `Hilfetext` Ihrem Prozess entsprechend an.
-18. Sollen die antragstellenden Personen bezahlen, bevor der Antrag an die zuständige Stelle übermittelt wird?
+19. Sollen die antragstellenden Personen bezahlen, bevor der Antrag an die zuständige Stelle übermittelt wird?
     - Falls **Ja**:
       1. Prüfen Sie, welchen Bezahldienstleister Sie einsetzen (möchten) und organisieren Sie ggf. die benötigten Konfigurationsdaten.
          Die unterstützten Bezahldienstleister finden Sie [in der Dokumentation unter "paymentConfig"](https://doku.pmp.seitenbau.com/display/DFO/paymentConfig).
@@ -156,16 +160,16 @@ Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in 
       1. Entfernen Sie im Prozessmodell die Schritte `Bezahlung konfigurieren` und `Bezahlung`
       2. Setzen Sie die ausgehende Verbindung des *Exclusive Gateways* so, dass es direkt mit dem nächsten Schritt `PDF generieren` verbunden ist.
       3. Löschen Sie die Datei `scripts/processIdHere/setupPayment.groovy`
-19. Passen Sie den Datentransfer an Fit-Connect an:
+20. Passen Sie den Datentransfer an Fit-Connect an:
     1. Öffnen Sie `scripts/processIdHere/prepareFitConntectTransfer.groovy` in Ihrer IDE und befüllen Sie die Variable `fitConnectPayload` mit einem Ihrem Fachverfahren entsprechenden Wert.
     2. Prüfen Sie, ob die vorgeschlagene Logik zum Ermitteln der Anhänge (d.h. das Setzen der Variable `fitConnectAttachments`) in Ihrem Fachkontext sinnvoll ist.
        Falls nicht, ändern Sie diese ab.
     3. Passen Sie die Properties des `Daten an FIT-Connect senden` Servicetasks an:
        ![img.png](manual-resources/process-edit-fitconnect-properties.png)
        Alle Properties sind [in der Dokumentation unter "Einreichungen bei FIT-Connect"](https://doku.pmp.seitenbau.com/display/DFO/Einreichungen+bei+FIT-Connect) gelistet.
-20. Passen Sie die Nachricht an das Nutzerkonto Bund der antragstellenden Person an, indem Sie die beiden Platzhalter im `Nachricht an Nutzerkonto Bund schicken` durch Ihre Werte ersetzen:
+21. Passen Sie die Nachricht an das Nutzerkonto Bund der antragstellenden Person an, indem Sie die beiden Platzhalter im `Nachricht an Nutzerkonto Bund schicken` durch Ihre Werte ersetzen:
     ![img.png](manual-resources/process-edit-nutzerkonto-bund-message.png)
-21. Passen Sie die Abschlussseite an:
+22. Passen Sie die Abschlussseite an:
     Ersetzen Sie den Platzhalter im Attribut `Name` (im Reiter `General`)
     Ersetzen Sie den Platzhalter für die nächsten Schritte im Attribut `Documentation` (im Reiter `Documentation`).
 
