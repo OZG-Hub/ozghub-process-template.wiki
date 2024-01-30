@@ -46,9 +46,10 @@ Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in 
    6. Wählen Sie die eben hinzugefügte Seite über "Work with" aus (1), wählen Sie das einzige verfügbare Plugin aus (2) und klicken Sie auf Next (3): 
       !["Work with" links oben, Auswahl des Plugins in der Checkbox-Liste](./manual-resources/eclipse-select-plugin.png)
    7. Folgen Sie dem Rest des Wizards
-5. Erstellen Sie eine Kopie dieses Repositories, z. B. über die "Fork"-Funktion von GitHub.
-6. Klonen Sie die erstellte Kopie auf Ihren Arbeitsrechner und wechseln Sie in das entsprechende Verzeichnis.
-
+5. Klonen Sie dieses Template-Repository, z. B. via `git clone https://github.com/OZG-Hub/ozghub-process-template.git` und wechseln Sie in das entsprechende Verzeichnis.
+   - *Hinweis:* Wir empfehlen **weder** die Fork-Funktion (weil GitHub dann erwartet, dass Änderungen zurück ins Template gespielt werden) **noch** die Template-Funktion (weil dabei die Historie nicht übertragen wird, welche zu Mehraufwänden bei späteren Updates vom Template führen) zu verwenden.
+6. Ändern Sie den Namen der `origin` remote auf `template`: `git remote rename origin template`
+7. (Optional) Erstellen Sie ein Repository auf dem git-Host, den Sie typischerweise benutzen und fügen Sie dessen URL als neues `origin` remote hinzu: `git remote add origin https://example.org`. Pushen Sie die bisherigen Commits: `git push --set-upstream origin/master`
 
 ### Vorlage auf Ihren Prozess anpassen
 
