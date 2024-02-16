@@ -66,9 +66,9 @@ Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in 
    ```bash
    git submodule update --init --recursive
    ```
-9. Falls Sie Voreinstellungen für die Gradle-Plugins nutzen wollen, dann benennen Sie die Datei parameters.json.example um in parameters.json und setzen dort Ihre Default-Werte.
-   Mehrzeilige Default Werte können auch als Array (z. B. \["a","b","c"\]) gesetzt werden. \
-   Falls Sie keine Voreinstellungen nutzen wollen, dann löschen Sie die Datei parameters.json.example.
+9. Falls Sie Voreinstellungen für das OZG-Hub-Gradle-Plugin nutzen wollen, dann benennen Sie die Datei config/parameters.json.example um in config/parameters.json und setzen dort Ihre Default-Werte.
+   Mehrzeilige Default Werte können auch als Array (z. B. \["a","b","c"\]) gesetzt werden.
+   Falls Sie keine Voreinstellungen nutzen wollen, dann löschen Sie die Datei config/parameters.json.example.
    Dieser Schritt kann auch noch später erfolgen.
 10. Commiten Sie Ihre Anpassungen, z. B. mit der Commit-Message `Fill placeholders from template files with project-specific config`.
 11. Öffnen Sie nun das Projekt mit Ihren IDEs *IntelliJ* und *Eclipse*.
@@ -236,6 +236,13 @@ Weitere Informationen zu den Parametern und anderen Tasks finden sich in der [Do
 ./gradlew buildModel deployProcess deployForms -Purl="$OZGH_URL" -Puser="$OZGH_USERNAME" -Ppassword="$OZGH_PASSWORD" -PduplicateProcesskeyAction="UNDEPLOY" -PversionName="v1.0-SNAPSHOT" -PdeploymentName="DeploymentFromLocalRepository"
 ```
 
+Falls Sie in Schritt 9 des Abschnitts "Vorlage auf Ihren Prozess anpassen" eine Datei parameters.json konfiguriert haben, 
+verkürzt sich der Befehl auf
+
+```bash
+./gradlew buildModel deployProcess deployForms -Ppassword="$OZGH_PASSWORD"
+```
+
 #### Prozess ausführen
 
 Nachdem der Prozess erfolgreich auf dem Entwicklungssystem deployt wurde, kann er gestartet werden.
@@ -255,4 +262,3 @@ Dazu kann die [Logging-Komponente der API](https://doku.pmp.seitenbau.com/displa
 ### Prozess veröffentlichen
 
 Die Schritte zum Veröffentlichen von Prozessen werden in der [Dokumentation für Online-Dienste-Hersteller unter "Livegang"](https://doku.pmp.seitenbau.com/display/DFO/Livegang) beschrieben.
-
