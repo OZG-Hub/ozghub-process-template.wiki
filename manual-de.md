@@ -230,7 +230,7 @@ OZGH_PASSWORD="TODO_PASSWORD"
 Anschließend kann der folgende Befehl ausgeführt werden, welcher das Prozessmodell baut und es, zusammen mit den zugehörigen Formularen, auf dem System deployt.
 Dabei wird eine eventuell bereits laufende Version mit gleicher Versionsnummer überschrieben.
 (Dieses Verhalten ist während der Entwicklung meist gewünscht, um nicht unnötig viele unterschiedliche Versionen zu haben, sollte aber bei einem Live-Deployment nicht genutzt werden, da ggf. laufende Produktiv-Instanzen dadurch gelöscht werden.)
-Weitere Informationen zu den Parametern und anderen Tasks finden sich in der [Dokumentation des Gradle-Plugins zur Prozessmodellierung](https://github.com/Seitenbau/Vorlage-Prozessmodellierung-Serviceportal/blob/master/plugin.md).
+Weitere Informationen zu den Parametern und anderen Tasks finden sich in der [Dokumentation des Gradle-Plugins zur Prozessmodellierung](https://doku.pmp.seitenbau.com/display/DFO/Tasks+Gradle-PlugIn+OZG-Hub).
 
 ```bash
 ./gradlew buildModel deployProcess deployForms -Purl="$OZGH_URL" -Puser="$OZGH_USERNAME" -Ppassword="$OZGH_PASSWORD" -PduplicateProcesskeyAction="UNDEPLOY" -PversionName="v1.0-SNAPSHOT" -PdeploymentName="DeploymentFromLocalRepository"
