@@ -219,12 +219,15 @@ Alternativ kann der Test über eine Run Configuration aus IntelliJ heraus gestar
 
 #### Prozess bauen und auf dem Entwicklungssystem deployen
 
-Um für die folgenden Befehle ohne die wiederkehrende Eingabe der Zugangsdaten zu ermöglichen, bietet es sich an, diese in Shellvariablen zu speichern:
+Die folgenden Befehle benötigen die 3 Parameter `OZGH_URL`, `OZGH_USER` und `OZGH_PASSWORD`. Die Werte können entweder als *environment variables* eingelesen werden (empfohlen), oder als Parameter direkt an den Gradle-Befehl übergeben werden (nicht mehr empfohlen).
 
+[Beispiel zum Einlesen aus dem 1Password-Passwortmanager](https://github.com/OZG-Hub/ozghub-process-template/pull/23#issue-3024846505)
+
+Beispiel zum Einlesen aus dem Bitwarden-Passwortmanager: 
 ```bash
-OZGH_URL="https://sgwdev.behoerden-serviceportal.de"; # Entwicklungsumgebung
-OZGH_USERNAME="TODO_USERNAME";
-OZGH_PASSWORD="TODO_PASSWORD"
+export OZGH_URL=$(bw get uri "$ID_OF_CREDENTIALS")
+export OZGH_USER=$(bw get username "$ID_OF_CREDENTIALS")
+export OZGH_PASSWORD=$(bw get password "$ID_OF_CREDENTIALS")
 ```
 
 Anschließend kann der folgende Befehl ausgeführt werden, welcher das Prozessmodell baut und es, zusammen mit den zugehörigen Formularen, auf dem System deployt.
@@ -233,14 +236,14 @@ Dabei wird eine eventuell bereits laufende Version mit gleicher Versionsnummer �
 Weitere Informationen zu den Parametern und anderen Tasks finden sich in der [Dokumentation des Gradle-Plugins zur Prozessmodellierung](https://doku.pmp.seitenbau.com/display/DFO/Tasks+Gradle-PlugIn+OZG-Hub).
 
 ```bash
-./gradlew buildModel deployProcess deployForms -Purl="$OZGH_URL" -Puser="$OZGH_USERNAME" -Ppassword="$OZGH_PASSWORD" -PduplicateProcesskeyAction="UNDEPLOY" -PversionName="v1.0-SNAPSHOT" -PdeploymentName="DeploymentFromLocalRepository"
+./gradlew buildModel deployProcess deployForms -PduplicateProcesskeyAction="UNDEPLOY" -PversionName="v1.0-SNAPSHOT" -PdeploymentName="DeploymentFromLocalRepository"
 ```
 
 Falls Sie in Schritt 9 des Abschnitts "Vorlage auf Ihren Prozess anpassen" eine Datei parameters.json konfiguriert haben, 
 verkürzt sich der Befehl auf
 
 ```bash
-./gradlew buildModel deployProcess deployForms -Ppassword="$OZGH_PASSWORD"
+./gradlew buildModel deployProcess deployForms
 ```
 
 #### Prozess ausführen
