@@ -12,12 +12,13 @@ Weniger technisch versierte Personen werden wahrscheinlich mehr Erfolg finden, i
 ## Vorgehen zur Nutzung der Vorlage
 
 Hinweis: Diese Anleitung behandelt nur technische Schritte.
-Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in der [Dokumentation für Online-Dienste-Hersteller unter "Ablauf OZG-Hub"](https://doku.pmp.seitenbau.com/display/DFO/Ablauf+OZG-Hub#AblaufOZGHub-Zug%C3%A4ngebeantragen) zu finden. 
+Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in der [Dokumentation für Online-Dienste-Hersteller unter "Ablauf OZG-Hub"](https://doku.pmp.seitenbau.com/display/DFOV2/Ablauf+OZG-Hub#AblaufOZGHub-Zug%C3%A4ngebeantragen) zu finden. 
 
 ### Vorbedingungen
 
 #### Organisatorisch
 
+- Das Template wird für die Engine-Version 2 bereitgestellt und funktioniert nicht "out of the Box" für die Engine-Version 1. D.h. die mit dieser Vorlage erstellten Prozesse müssen auf die Engine "engineV2" deployt werden.
 - Die Antragsdaten werden über das [FIT-Connect](https://docs.fitko.de/fit-connect/docs/) verschickt.
   - Daher benötigen Sie entsprechend eine `fitConnectClientId`, ein `fitConnectClientSecret` und eine `fitConnectDestinationId`.
     Für die Testumgebung können diese im [Self-Service-Portal](https://portal.auth-testing.fit-connect.fitko.dev/login) erstellt werden. 
@@ -25,7 +26,7 @@ Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in 
     Einen `serviceName`, `serviceIdentifier`,  `mimeType` und eine `schemaUrl`.
     Bitte erkundigen Sie sich bei der Landesredaktion, bzw. den Entwicklern des Fachverfahrens zu diesen.
 - Falls Sie die Bezahlfunktion nutzen möchten, benötigen Sie entsprechende Konfigurationsdaten, die Sie von den jeweiligen Bezahldienstleistern erhalten.
-  Die unterstützten Bezahldienstleister finden Sie [in der Dokumentation unter "paymentConfig"](https://doku.pmp.seitenbau.com/display/DFO/paymentConfig).
+  Die unterstützten Bezahldienstleister finden Sie [in der Dokumentation unter "paymentConfig"](https://doku.pmp.seitenbau.com/display/DFOV2/paymentConfig).
 
 #### Softwareseitig
 
@@ -79,7 +80,7 @@ Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in 
 13. Klicken Sie auf eine weiße Fläche im Prozess um im `Properties` Tab die Properties des gesamten Prozessmodells anzuzeigen:
     ![Properties des Prozesses](manual-resources/process-properties.png)
     1. Tauschen Sie, im Attribut `Id`, `MANDANTENID` durch die ID Ihres Mandanten auf dem OZG-Hub aus.
-       (Das Beantragen einer Mandanten-ID ist in der [Dokumentation unter "Ablauf OZG-Hub" → "Zugänge beantragen"](https://doku.pmp.seitenbau.com/display/DFO/Ablauf+OZG-Hub#AblaufOZGHub-Zug%C3%A4ngebeantragen) beschrieben.)
+       (Das Beantragen einer Mandanten-ID ist in der [Dokumentation unter "Ablauf OZG-Hub" → "Zugänge beantragen"](https://doku.pmp.seitenbau.com/display/DFOV2/Ablauf+OZG-Hub#AblaufOZGHub-Zug%C3%A4ngebeantragen) beschrieben.)
     2. Tauschen Sie, im Attribut `Id`, den Text `customerNameProcessNameAllCamelCase` durch Ihre Prozess-ID aus
     3. Tauschen Sie Text im Attribut `Name` durch den anzuzeigenden Prozessnamen aus.
        Dieser Text wird den Prozessnutzern an mehreren Stellen angezeigt.
@@ -127,7 +128,7 @@ Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in 
     6. Öffnen Sie die eben umbenannte Datei in einem Texteditor und passen Sie `MandantId`, `CustomerName` und `ProcessName` im Attribut `id` ebenfalls an.
     7. Bearbeiten Sie das Formular (siehe dazu [den Abschnitt "Formulare bearbeiten"](#formulare-bearbeiten)) und fügen Sie Felder ein, vom Nutzer abgefragt werden sollen.
        Achten Sie darauf, das fachlich korrekte Vertrauensniveau zu wählen.
-       Mehr Informationen dazu finden Sie in [der Dokumentation unter "Vertrauensniveaus"](https://doku.pmp.seitenbau.com/display/DFO/Vertrauensniveaus).
+       Mehr Informationen dazu finden Sie in [der Dokumentation unter "Vertrauensniveaus"](https://doku.pmp.seitenbau.com/display/DFOV2/Vertrauensniveaus).
     8. Nutzen Sie eine Vorschaltseite?
        - Falls **Ja**, sind keine weiteren Schritte notwendig.
        - Falls **Nein:**
@@ -152,9 +153,9 @@ Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in 
 19. Sollen die antragstellenden Personen bezahlen, bevor der Antrag an die zuständige Stelle übermittelt wird?
     - Falls **Ja**:
       1. Prüfen Sie, welchen Bezahldienstleister Sie einsetzen (möchten) und organisieren Sie ggf. die benötigten Konfigurationsdaten.
-         Die unterstützten Bezahldienstleister finden Sie [in der Dokumentation unter "paymentConfig"](https://doku.pmp.seitenbau.com/display/DFO/paymentConfig).
+         Die unterstützten Bezahldienstleister finden Sie [in der Dokumentation unter "paymentConfig"](https://doku.pmp.seitenbau.com/display/DFOV2/paymentConfig).
       2. Öffnen Sie die Datei `scripts/processIdHere/setupPayment.groovy` in Ihrer IDE und ersetzen Sie die dortigen Platzhalter durch Ihre Werte.
-         Wir empfehlen [Prozessparameter](https://doku.pmp.seitenbau.com/display/DFO/OZG-Hub+Prozessparameter) für die Konfiguration zu verwenden, da dies eine spätere Änderung ohne neues Deployment des Prozesses ermöglicht.
+         Wir empfehlen [Prozessparameter](https://doku.pmp.seitenbau.com/spaces/DFOV2/pages/64717073/OZG-Hub+Prozessparameterbezug+%C3%BCber+externe+Systeme) für die Konfiguration zu verwenden, da dies eine spätere Änderung ohne neues Deployment des Prozesses ermöglicht.
          Achten Sie darauf, die Datei `scripts/processIdHere/readProcessParameters.groovy` anzupassen, falls Sie neue Prozessparameter einführen. 
     - Falls **Nein (Keine Bezahlung)**:
       1. Entfernen Sie im Prozessmodell die Schritte `Bezahlung konfigurieren` und `Bezahlung`
@@ -166,7 +167,7 @@ Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in 
        Falls nicht, ändern Sie diese ab.
     3. Passen Sie die Properties des `Daten an FIT-Connect senden` Servicetasks an:
        ![img.png](manual-resources/process-edit-fitconnect-properties.png)
-       Alle Properties sind [in der Dokumentation unter "Einreichungen bei FIT-Connect"](https://doku.pmp.seitenbau.com/display/DFO/Einreichungen+bei+FIT-Connect) gelistet.
+       Alle Properties sind [in der Dokumentation unter "Einreichungen bei FIT-Connect"](https://doku.pmp.seitenbau.com/display/DFOV2/Einreichungen+bei+FIT-Connect) gelistet.
 21. Passen Sie die Nachricht an das Nutzerkonto Bund der antragstellenden Person an, indem Sie die beiden Platzhalter im `Nachricht an Nutzerkonto Bund schicken` durch Ihre Werte ersetzen:
     ![img.png](manual-resources/process-edit-nutzerkonto-bund-message.png)
 22. Passen Sie die Abschlussseite an:
@@ -177,7 +178,7 @@ Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in 
 
 OZG-Hub Formulare werden als JSON-Dateien im Verzeichnis `forms` gespeichert.
 Es ist also möglich, diese mit einem Texteditor zu bearbeiten, falls Sie das entsprechende JSON-Schema kennen.
-Dieses ist in der [Dokumentation unter "Aufbau eines Formulars"](https://doku.pmp.seitenbau.com/display/DFO/Aufbau+eines+Formulars) beschrieben.
+Dieses ist in der [Dokumentation unter "Aufbau eines Formulars"](https://doku.pmp.seitenbau.com/display/DFOV2/Aufbau+eines+Formulars) beschrieben.
 
 Einfacher ist jedoch die Bearbeitung mit dem grafischen Editor.
 Sie starten diesen über folgenden gradle-Befehlt:
@@ -190,7 +191,7 @@ Dabei wird ein lokaler Server gestartet, der auf den Port `54321` hört.
 Rufen Sie anschließend http://127.0.0.1:54321/ auf.
 Hier finden Sie nun alle, im Unterorder `forms` verfügbaren, Formulare und einen Button um den Server zu beenden.
 Wenn Sie ein Formular auswählen wird dies an den Formulardesigner des OZG-Hub-Dev-Systems übertragen, um dort bearbeitet zu werden.
-Die Verwendung des Formulardesigners ist nicht Bestandteil dieser Anleitung, kann aber [Dokumentation für Online-Dienste-Hersteller unter "Formulardesigner"](https://doku.pmp.seitenbau.com/display/DFO/Formulardesigner) eingesehen werden.
+Die Verwendung des Formulardesigners ist nicht Bestandteil dieser Anleitung, kann aber [Dokumentation für Online-Dienste-Hersteller unter "Formulardesigner"](https://doku.pmp.seitenbau.com/display/DFOV2/Formulardesigner) eingesehen werden.
 
 Durch einen Klick auf `Speichern und Beenden` (oder nur `Speichern`) wird die Formulardefinition wieder an ihren lokalen Server übertragen, welcher diese anschließend im `forms` Verzeichnis abspeichert.
 Um die Änderungen im git-Versionsverlauf nachvollziehen zu können, empfehlen wir dringend die Datei anschließend von Ihrer IDE auto-formatieren zu lassen.
@@ -233,10 +234,10 @@ export OZGH_PASSWORD=$(bw get password "$ID_OF_CREDENTIALS")
 Anschließend kann der folgende Befehl ausgeführt werden, welcher das Prozessmodell baut und es, zusammen mit den zugehörigen Formularen, auf dem System deployt.
 Dabei wird eine eventuell bereits laufende Version mit gleicher Versionsnummer überschrieben.
 (Dieses Verhalten ist während der Entwicklung meist gewünscht, um nicht unnötig viele unterschiedliche Versionen zu haben, sollte aber bei einem Live-Deployment nicht genutzt werden, da ggf. laufende Produktiv-Instanzen dadurch gelöscht werden.)
-Weitere Informationen zu den Parametern und anderen Tasks finden sich in der [Dokumentation des Gradle-Plugins zur Prozessmodellierung](https://doku.pmp.seitenbau.com/display/DFO/Tasks+Gradle-PlugIn+OZG-Hub).
+Weitere Informationen zu den Parametern und anderen Tasks finden sich in der [Dokumentation des Gradle-Plugins zur Prozessmodellierung](https://doku.pmp.seitenbau.com/display/DFOV2/Tasks+Gradle-PlugIn+OZG-Hub).
 
 ```bash
-./gradlew buildModel deployProcess deployForms -PduplicateProcesskeyAction="UNDEPLOY" -PversionName="v1.0-SNAPSHOT" -PdeploymentName="DeploymentFromLocalRepository"
+./gradlew buildModel deployProcess deployForms -PduplicateProcesskeyAction="UNDEPLOY" -PversionName="v1.0-SNAPSHOT" -PdeploymentName="DeploymentFromLocalRepository" -Pengine="engineV2"
 ```
 
 Falls Sie in Schritt 9 des Abschnitts "Vorlage auf Ihren Prozess anpassen" eine Datei parameters.json konfiguriert haben, 
@@ -249,7 +250,7 @@ verkürzt sich der Befehl auf
 #### Prozess ausführen
 
 Nachdem der Prozess erfolgreich auf dem Entwicklungssystem deployt wurde, kann er gestartet werden.
-Die dafür notwendigen Schritte sind [in der Dokumentation für Online-Dienste-Hersteller unter "Starten von Prozessen"](https://doku.pmp.seitenbau.com/display/DFO/Starten+von+Prozessen) beschrieben.
+Die dafür notwendigen Schritte sind [in der Dokumentation für Online-Dienste-Hersteller unter "Starten von Prozessen"](https://doku.pmp.seitenbau.com/display/DFOV2/Starten+von+Prozessen) beschrieben.
 
 #### Logs einsehen
 
@@ -260,8 +261,8 @@ Dies erfolgt über einen REST-Endpunkt der jeweiligen Umgebung.
 Beschrieben ist der Endpunkt und seine Parameter in der [Dokumentation des Gradle-Plugins unter "Schnittstelle zum Lesen der Logs"](https://github.com/OZG-Hub/ozghub-prozess-gradle-plugin/blob/master/Schnittstellen.md#schnittstelle-zum-lesen-der-logs).
 
 Logs können auch ohne einen Fehler geschrieben werden, z. B. um die Antwort eines Drittsystems zu protokollieren.
-Dazu kann die [Logging-Komponente der API](https://doku.pmp.seitenbau.com/display/DFO/Prozesslogs) oder die Hilfsklasse [ServiceportalLogger](https://github.com/OZG-Hub/serviceportale-commons/blob/master/scripts/commons/serviceportal/helpers/ServiceportalLogger.groovy) verwendet werden.
+Dazu kann die [Logging-Komponente der API](https://doku.pmp.seitenbau.com/display/DFOV2/Prozesslogs) verwendet werden.
 
 ### Prozess veröffentlichen
 
-Die Schritte zum Veröffentlichen von Prozessen werden in der [Dokumentation für Online-Dienste-Hersteller unter "Livegang"](https://doku.pmp.seitenbau.com/display/DFO/Livegang) beschrieben.
+Die Schritte zum Veröffentlichen von Prozessen werden in der [Dokumentation für Online-Dienste-Hersteller unter "Livegang"](https://doku.pmp.seitenbau.com/display/DFOV2/Livegang) beschrieben.
