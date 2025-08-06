@@ -184,11 +184,11 @@ Einfacher ist jedoch die Bearbeitung mit dem grafischen Editor.
 Sie starten diesen über folgenden gradle-Befehlt:
 
 ```bash
-./gradlew -Pport=54321 startLocalHttpServer # launch formdesigner
+./gradlew startLocalHttpServer # launch formdesigner
 ```
 
-Dabei wird ein lokaler Server gestartet, der auf den Port `54321` hört.
-Rufen Sie anschließend http://127.0.0.1:54321/ auf.
+Dabei wird ein lokaler Server gestartet, der auf einen freien Port hört.
+Rufen Sie anschließend die URL auf, die vom Gradle-Befehl ausgegeben wird.
 Hier finden Sie nun alle, im Unterorder `forms` verfügbaren, Formulare und einen Button um den Server zu beenden.
 Wenn Sie ein Formular auswählen wird dies an den Formulardesigner des OZG-Hub-Dev-Systems übertragen, um dort bearbeitet zu werden.
 Die Verwendung des Formulardesigners ist nicht Bestandteil dieser Anleitung, kann aber [Dokumentation für Online-Dienste-Hersteller unter "Formulardesigner"](https://doku.pmp.seitenbau.com/display/DFOV2/Formulardesigner) eingesehen werden.
