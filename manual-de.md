@@ -35,94 +35,87 @@ Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in 
    java --version
    ```
 2. Installieren Sie eine IDE, welches Groovy-Code verarbeiten kann. Wir empfehlen [IntelliJ IDEA](https://www.jetbrains.com/idea/) und dieses Template beinhaltet bereits entsprechende Einstellungen, um die Nutzung von IntelliJ einfach zu machen. (Hinweis: Die Community Edition ist ausreichend.)
-3. Installieren Sie die IDE [Eclipse](https://www.eclipse.org/downloads/).
-4. Installieren Sie das `Activiti Plugin`
-   1. Öffnen Sie das Menü für neue Software:
-      !["Help", dann "Install new Software"](manual-resources/eclipse-add-software.png)
-   2. Wählen Sie "Add":
-      !["Add" Button in der rechten oberen Hälfte des Fensters](./manual-resources/eclipse-add-source.png)
-   3. Tragen Sie als "Name" einen beliebigen passenden Wert ein. Wir verwenden "Activiti"
-   4. Tragen Sie bei "Location" `https://www.activiti.org/designer/update` ein
-   5. Bestätigen Sie per Klick auf "Add"
-   6. Wählen Sie die eben hinzugefügte Seite über "Work with" aus (1), wählen Sie das einzige verfügbare Plugin aus (2) und klicken Sie auf Next (3): 
-      !["Work with" links oben, Auswahl des Plugins in der Checkbox-Liste](./manual-resources/eclipse-select-plugin.png)
-   7. Folgen Sie dem Rest des Wizards
-5. Klonen Sie dieses Template-Repository, z. B. via `git clone https://github.com/OZG-Hub/ozghub-process-template.git` und wechseln Sie in das entsprechende Verzeichnis.
+3. Klonen Sie dieses Template-Repository, z. B. via `git clone https://github.com/OZG-Hub/ozghub-process-template.git` und wechseln Sie in das entsprechende Verzeichnis.
    - *Hinweis:* Wir empfehlen **weder** die Fork-Funktion (weil GitHub dann erwartet, dass Änderungen zurück ins Template gespielt werden) **noch** die Template-Funktion (weil dabei die Historie nicht übertragen wird, welche zu Mehraufwänden bei späteren Updates vom Template führen) zu verwenden.
-6. Ändern Sie den Namen der `origin` remote auf `template`: `git remote rename origin template`
-7. (Optional) Erstellen Sie ein Repository auf dem git-Host, den Sie typischerweise benutzen und fügen Sie dessen URL als neues `origin` remote hinzu: `git remote add origin https://example.org`. Pushen Sie die bisherigen Commits: `git push --set-upstream origin/master`
+4. Ändern Sie den Namen der `origin` remote auf `template`: `git remote rename origin template`
+5. (Optional) Erstellen Sie ein Repository auf dem git-Host, den Sie typischerweise benutzen und fügen Sie dessen URL als neues `origin` remote hinzu: `git remote add origin https://example.org`. Pushen Sie die bisherigen Commits: `git push --set-upstream origin/master`
 
 ### Vorlage auf Ihren Prozess anpassen
 
 1. Hinweis: Öffnen Sie noch nicht Ihre IDE, da noch Projektdateien angepasst werden müssen.
 2. Entscheiden Sie sich für die ID Ihres Prozesses. Vermeiden Sie Sonderzeichen. Wir empfehlen, Kunden- und Prozessname im camelCase aneinander zu reihen, z. B. `musterstadtBeispielBeantragen`.
 3. Benennen Sie die Datei `models/customerNameProcessName.bpmn` entsprechend um. z. B. `models/musterstadtBeispielBeantragen.bpmn`
-4. Benennen Sie das Verzeichnis `scripts/processIdHere` ebenfalls entsprechend.
+4. Damit Ihr Prozess Login-Optionen wie `Bund ID` oder `Mein Unternehmenskonto` verwenden kann oder Sie zusätzlich Formularfelder mit Vertrauensniveau-Attributen befüllen können, benötigen Sie eine Metadaten Datei. 
+   1. Benennen Sie die Datei `metadata/customerNameProcessName.json` dazu entsprechend um. z. B. `metadata/musterstadtBeispielBeantragen.json`. Bitte beachten Sie, dass die Metadata Datei den gleichen Namen wie die Prozessmodell Datei tragen muss. Mehr Informationen dazu finden Sie in [der Dokumentation unter "Konfiguration und Projektstruktur"](https://doku.pmp.seitenbau.com/x/RwlfAw).
+   2. Passen Sie die `metadata/customerNameProcessName.json` auf Ihren Prozess an: Sie können das Authentifizierungsmittel, sowie die Attribute definieren, die auf einem bestimmten Vertrauensniveau ausgelesen werden sollen. Mehr Informationen dazu finden Sie in [der Dokumentation unter "Vertrauensniveaus"](https://doku.pmp.seitenbau.com/display/DFOV2/Vertrauensniveaus).
+5. Benennen Sie das Verzeichnis `scripts/processIdHere` ebenfalls entsprechend.
    Ändern Sie die package-Namen innerhalb der Script-Dateien in diesem Verzeichnis.
-5. Passen Sie die Datei `README.md` so an, dass Sie Ihren Prozess (und nicht mehr die Prozess-Vorlage) beschreibt.
-6. Ändern Sie den Projektnamen von IntelliJ, indem Sie ihn in der Datei `.idea/.name` auf ihre Prozess-ID setzen.
-7. Passen Sie, in der Datei `settings.gradle`, den Namen (Attribut `rootProject.name`) ebenfalls auf ihre Prozess-ID an.
+6. Passen Sie die Datei `README.md` so an, dass Sie Ihren Prozess (und nicht mehr die Prozess-Vorlage) beschreibt.
+7. Ändern Sie den Projektnamen von IntelliJ, indem Sie ihn in der Datei `.idea/.name` auf ihre Prozess-ID setzen.
+8. Passen Sie, in der Datei `settings.gradle`, den Namen (Attribut `rootProject.name`) ebenfalls auf ihre Prozess-ID an.
    Das dahinter stehende TODO-Kommentar können Sie dann auch löschen.
-8. Initialisieren Sie das "Commons Submodule". Dies ist ein [separates Git-Repository](https://github.com/OZG-Hub/serviceportale-commons), welches in Ihr Projekt eingebunden wurde und Funktionen beinhaltet, welche in vielen unterschiedlichen OZG-Hub-Prozessen benötigt werden können. Technisch wird es als [git submodule](https://git-scm.com/book/en/v2/Git-Tools-Submodules) eingebunden. 
+9. Initialisieren Sie das "Commons Submodule". Dies ist ein [separates Git-Repository](https://github.com/OZG-Hub/serviceportale-commons), welches in Ihr Projekt eingebunden wurde und Funktionen beinhaltet, welche in vielen unterschiedlichen OZG-Hub-Prozessen benötigt werden können. Technisch wird es als [git submodule](https://git-scm.com/book/en/v2/Git-Tools-Submodules) eingebunden. 
    ```bash
    git submodule update --init --recursive
    ```
-9. Falls Sie Voreinstellungen für das OZG-Hub-Gradle-Plugin nutzen wollen, dann benennen Sie die Datei config/parameters.json.example um in config/parameters.json und setzen dort Ihre Default-Werte.
+10. Falls Sie Voreinstellungen für das OZG-Hub-Gradle-Plugin nutzen wollen, dann benennen Sie die Datei config/parameters.json.example um in config/parameters.json und setzen dort Ihre Default-Werte.
    Mehrzeilige Default Werte können auch als Array (z. B. \["a","b","c"\]) gesetzt werden.
    Falls Sie keine Voreinstellungen nutzen wollen, dann löschen Sie die Datei config/parameters.json.example.
    Dieser Schritt kann auch noch später erfolgen.
-10. Commiten Sie Ihre Anpassungen, z. B. mit der Commit-Message `Fill placeholders from template files with project-specific config`.
-11. Öffnen Sie nun das Projekt mit Ihren IDEs *IntelliJ* und *Eclipse*.
-12. Wenn Sie die Datei `models/ihreProzessId.bpmn` in Eclipse öffnen müssten Sie in der oberen Bildschirmhälfte das Prozessmodell als BPMN-Diagramm und in der unteren Bildschirmhälfte einen Tab `Properties` sehen.
-    ![img.png](manual-resources/eclipse-ui.png)
-    - Falls Sie die BPMN-Grafik nicht sehen, prüfen Sie bitte, ob das Activiti Plugin korrekt installiert wurde.
-    - Falls Sie den `Properties`-Tab nicht sehen, aktivieren Sie diesen bitte über: `Window` (auf der Menüleiste) → `Show View` → `Other` → `General` → `Properties`
-13. Klicken Sie auf eine weiße Fläche im Prozess um im `Properties` Tab die Properties des gesamten Prozessmodells anzuzeigen:
-    ![Properties des Prozesses](manual-resources/process-properties.png)
-    1. Tauschen Sie, im Attribut `Id`, `MANDANTENID` durch die ID Ihres Mandanten auf dem OZG-Hub aus.
+11. Commiten Sie Ihre Anpassungen, z. B. mit der Commit-Message `Fill placeholders from template files with project-specific config`.
+12. Öffnen Sie nun das Projekt mit Ihrer IDE *IntelliJ*.
+13. Führen Sie die Gradle-Task `startLocalHttpServer` aus und öffnen Sie die angezeigte URL in einen Browser Ihrer Wahl. Anschließend öffnet sich eine Webseite mit der Überschrift `Fileserver zu bearbeiten von lokalen Dateien`.
+14. Klicken Sie unter der Überschrift `Folgende Prozessmodelle können bearbeitet werden:` auf Ihre Prozessmodelldatei. Anschließend öffnet sich der Prozessdesigner.
+![img.png](manual-resources/fileserver.png)
+15. An der rechten Seite sehen Sie einen Abschnitt `Process` unter dem Sie die allgemeinen Prozesseinstellungen sehen können. Falls der Abschnitt eine andere Überschrift hat, klicken Sie bitte neben die Prozessmodellkomponenten in weiße Fläche, dann sollte dieser Abschnitt sich automatisch ändern.
+
+      ![img.png](manual-resources/processdesignerProcessInfo.png)
+16. Klicken Sie auf den Reiter `General`, um weitere Einstellungen vorzunehmen.
+    1. Tauschen Sie, im Attribut `ID` die `MANDANTENID` durch die ID Ihres Mandanten auf dem OZG-Hub aus.
        (Das Beantragen einer Mandanten-ID ist in der [Dokumentation unter "Ablauf OZG-Hub" → "Zugänge beantragen"](https://doku.pmp.seitenbau.com/display/DFOV2/Ablauf+OZG-Hub#AblaufOZGHub-Zug%C3%A4ngebeantragen) beschrieben.)
-    2. Tauschen Sie, im Attribut `Id`, den Text `customerNameProcessNameAllCamelCase` durch Ihre Prozess-ID aus
-    3. Tauschen Sie Text im Attribut `Name` durch den anzuzeigenden Prozessnamen aus.
+    2. Tauschen Sie, im Attribut `ID`, den Text `customerNameProcessNameAllCamelCase` durch Ihre Prozess-ID aus.
+    3. Tauschen Sie den Text im Attribut `Name` durch den anzuzeigenden Prozessnamen aus.
        Dieser Text wird den Prozessnutzern an mehreren Stellen angezeigt.
        Leerzeichen und Sonderzeichen sind möglich.
        Gute Prozessnamen sind treffend, kurz, prägnant und verständlich, zum Beispiel: `Hund anmelden`, `SEPA-Lastschriftmandat einrichten` oder `Open-Air Veranstaltung ankündigen`.
-    4. Speichern Sie Ihre Änderungen, indem Sie wieder in die weiße Fläche klicken und dann via `Strg + S` das Speichern auslösen.
-       Beachten Sie, dass das Plugin Ihre Änderungen nicht speichern wird, während sich der Cursor noch im Textfeld befindet.
-14. Falls Ihr Prozess Prozessparameter nutzt, befolgen Sie diese Schritte:
+    4. Speichern Sie Ihre Änderungen, indem Sie in den oberen Abschnitt auf `Speichern` klicken. 
+17. Falls Ihr Prozess Prozessparameter nutzt, befolgen Sie diese Schritte:
     1. Lassen Sie diese Parameter im *Jesaja* System eintragen.
        Nehmen Sie dazu bitte Kontakt mit den Online-Dienst-Betreuern unter ozg-hub@seitenbau.com auf.
     2. Ergänzen Sie in der Datei `scripts/processId/readProcessParameters.groovy` ihre Parameter in der Liste `expectedParameters`.
     3. Fügen Sie in der gleichen Datei (am Kommentar `Add additional checks for expected values`) weitere Checks ein, welche die Korrektheit der Prozessparameterwerte prüft.
        Werfen Sie eine `IllegalStateException` mit einer hilfreichen Fehlermeldung, falls die Nutzer einen Fehler beim Einstellen der Werte gemacht haben.
        Beispielsweise könnten Sie prüfen, ob ein Parameter `costInCent`, welcher die Antragskosten steuert, ausschließlich aus Zahlen besteht und einen positiven Wert hat.
-15. Entscheiden Sie sich, ob Ihr Prozess eine Vorschaltseite nutzen soll.
+18. Entscheiden Sie sich, ob Ihr Prozess eine Vorschaltseite nutzen soll.
     Vorschaltseiten werden typischerweise eingesetzt, um über die Antragsberechtigung zu entscheiden (darf die Person überhaupt einen Antrag stellen? Ist dies der korrekte Antrag für das spezifische Problem? o.ä.). 
     Falls Sie eine Vorschaltseite nutzen wollen, befolgen Sie die Unterpunkte: 
-    1. Passen Sie das `Name` Attribut (im Reiter `General`) der Vorschaltseite an.
+    1. Klicken Sie auf den User Task der Vorschaltsseite. 
+    2. Passen Sie das `Name` Attribut (im Reiter `General`) der Vorschaltseite an.
        Dieser Name wird den Nutzern als Formulartitel angezeigt.
        Gut geeignet ist z. B. der Name Ihres Prozesses.
        Sonderzeichen und Leerzeichen sind möglich.
-    2. Ersetzen Sie den Text `MandantId` im Attribut `Form key` (im Reiter `Main config`) durch Ihre Mandanten-ID.
-    3. Ersetzen Sie den Text `CustomerName` im Attribut `Form key` (im Reiter `Main config`) durch Ihre Kundennamen (z. B. `StadtMusterstadt`).
+    3. Ersetzen Sie den Text `MandantId` im Attribut `Form key` (weiterhin im Reiter `General`) durch Ihre Mandanten-ID.
+    4. Ersetzen Sie den Text `CustomerName` im Attribut `Form key` durch Ihre Kundennamen (z. B. `StadtMusterstadt`).
        Verwenden Sie keine Sonderzeichen oder Leerzeichen.
-    4. Ersetzen Sie den Text `ProcessName` im Attribut `Form key` (im Reiter `Main config`) durch Ihre Prozess-ID (z. B. `BeispielBeantragen`).
+    5. Ersetzen Sie den Text `ProcessName` im Attribut `Form key` durch Ihre Prozess-ID (z. B. `BeispielBeantragen`).
        Verwenden Sie keine Sonderzeichen oder Leerzeichen.
-    5. Benennen Sie die Datei `forms/CustomerName_ProcessName_PreliminaryForm-v1.0-de.json` entsprechend Ihres eben genannten Kunden- und Prozessnamens um.
-    6. Öffnen Sie die eben umbenannte Datei in einem Texteditor und passen Sie `MandantId`, `CustomerName` und `ProcessName` im Attribut `id` ebenfalls an.
-    7. Bearbeiten Sie das Formular (siehe dazu [den Abschnitt "Formulare bearbeiten"](#formulare-bearbeiten)) und fügen Sie Felder ein, die auf der Vorschaltseite abgefragt werden sollen.
-    8. Falls auf Ihrer Vorschaltseite komplexe Validierungen durchgeführt werden sollen, welche den Funktionsumfang der Formular-Engine übersteigen, öffnen Sie die Datei `scripts/processIdHere/validatePreliminaryForm.groovy` und ergänzen Sie Ihre Validierungen.
-16. Falls Sie keine Vorschaltseite nutzen wollen, befolgen Sie diese Unterpunkte:
-    1. Entfernen Sie die Schritte `Vorschaltseite`, `Vorschaltseite validieren` und das dem folgende `Exclusive Gateway` (dargestellt durch ein `X` in einem Viereck.)
+    6. Benennen Sie die Datei `forms/CustomerName_ProcessName_PreliminaryForm-v1.0-de.json` entsprechend Ihres eben genannten Kunden- und Prozessnamens um.
+    7. Öffnen Sie die eben umbenannte Datei in einem Texteditor und passen Sie `MandantId`, `CustomerName` und `ProcessName` im Attribut `id` ebenfalls an.
+    8. Bearbeiten Sie das Formular (siehe dazu [den Abschnitt "Formulare bearbeiten"](#formulare-bearbeiten)) und fügen Sie Felder ein, die auf der Vorschaltseite abgefragt werden sollen.
+    9. Falls auf Ihrer Vorschaltseite komplexe Validierungen durchgeführt werden sollen, welche den Funktionsumfang der Formular-Engine übersteigen, öffnen Sie die Datei `scripts/processIdHere/validatePreliminaryForm.groovy` und ergänzen Sie Ihre Validierungen.
+19. Falls Sie keine Vorschaltseite nutzen wollen, befolgen Sie diese Unterpunkte:
+    1. Entfernen Sie die Schritte `Vorschaltseite`, `Vorschaltseite validieren` und das dem folgenden `Exclusive Gateway` (dargestellt durch ein `X` in einem Viereck) im Prozessmodell.
+    Bitte beachten Sie beim Löschen, dass Sie auch die Textannotationen, die diese Komponenten beschreiben, komplett löschen.
     2. Löschen Sie die Datei `forms/CustomerName_ProcessName_PreliminaryForm-v1.0-de.json`
-17. Passen Sie das Antragsformular an:
+20. Passen Sie das Antragsformular an:
     1. Passen Sie das `Name` Attribut (im Reiter `General`) des Antragsformulars an.
        Dieser Name wird den Nutzern als Formulartitel angezeigt.
        Gut geeignet ist z. B. der Name Ihres Prozesses.
        Sonderzeichen und Leerzeichen sind möglich.
-    2. Ersetzen Sie den Text `MandantId` im Attribut `Form key` (im Reiter `Main config`) durch Ihre Mandanten-ID.
-    3. Ersetzen Sie den Text `CustomerName` im Attribut `Form key` (im Reiter `Main config`) durch Ihre Kundennamen (z. B. `StadtMusterstadt`).
+    2. Ersetzen Sie den Text `MandantId` im Attribut `Form key` (im Reiter `General`) durch Ihre Mandanten-ID.
+    3. Ersetzen Sie den Text `CustomerName` im Attribut `Form key` durch Ihre Kundennamen (z. B. `StadtMusterstadt`).
        Verwenden Sie keine Sonderzeichen oder Leerzeichen.
-    4. Ersetzen Sie den Text `ProcessName` im Attribut `Form key` (im Reiter `Main config`) durch Ihre Prozess-ID (z. B. `BeispielBeantragen`).
+    4. Ersetzen Sie den Text `ProcessName` im Attribut `Form key` durch Ihre Prozess-ID (z. B. `BeispielBeantragen`).
        Verwenden Sie keine Sonderzeichen oder Leerzeichen.
     5. Benennen Sie die Datei `forms/CustomerName_ProcessName_ApplicantForm-v1.0-de.json` entsprechend Ihres eben genannten Kunden- und Prozessnamens um.
     6. Öffnen Sie die eben umbenannte Datei in einem Texteditor und passen Sie `MandantId`, `CustomerName` und `ProcessName` im Attribut `id` ebenfalls an.
@@ -136,21 +129,21 @@ Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in 
          ![formdesigner-remove-custom-button.png](manual-resources/formdesigner-remove-custom-button.png)
          Entfernen Sie anschließend im Prozessmodell das *Exclusive Gateway*, welches dem Antragsformular folgt, die Verbindungen, welche mit `"Weiter"` und `"Zurück"` (diese wurde eventuell bereits in einem vorherigen Schritt entfernt) beschriftet sind und verbinden Sie das Antragsformular direkt mit dem nächsten Schritt "Formular validieren".
     9. Falls in Ihrem Formular komplexe Validierungen durchgeführt werden sollen, welche den Funktionsumfang der Formular-Engine übersteigen, öffnen Sie die Datei `scripts/processIdHere/validateForm.groovy` und ergänzen Sie Ihre Validierungen.
-18. Passen Sie die Zusammenfassungsseite an:
+21. Passen Sie die Zusammenfassungsseite an:
     1. Passen Sie das `Name` Attribut (im Reiter `General`) des Zusammenfassung-Formulars an.
        Dieser Name wird den Nutzern als Formulartitel angezeigt.
        Gut geeignet ist z. B. der Name Ihres Prozesses, gefolgt von ` - Zusammenfassung`.
        Sonderzeichen und Leerzeichen sind möglich.
-    2. Ersetzen Sie den Text `MandantId` im Attribut `Form key` (im Reiter `Main config`) durch Ihre Mandanten-ID.
-    3. Ersetzen Sie den Text `CustomerName` im Attribut `Form key` (im Reiter `Main config`) durch Ihre Kundennamen (z. B. `StadtMusterstadt`).
+    2. Ersetzen Sie den Text `MandantId` im Attribut `Form key` (im Reiter `General`) durch Ihre Mandanten-ID.
+    3. Ersetzen Sie den Text `CustomerName` im Attribut `Form key` durch Ihre Kundennamen (z. B. `StadtMusterstadt`).
        Verwenden Sie keine Sonderzeichen oder Leerzeichen.
-    4. Ersetzen Sie den Text `ProcessName` im Attribut `Form key` (im Reiter `Main config`) durch Ihre Prozess-ID (z. B. `BeispielBeantragen`).
+    4. Ersetzen Sie den Text `ProcessName` im Attribut `Form key` durch Ihre Prozess-ID (z. B. `BeispielBeantragen`).
        Verwenden Sie keine Sonderzeichen oder Leerzeichen.
     5. Benennen Sie die Datei `forms/CustomerName_ProcessName_SummaryForm-v1.0-de.json` entsprechend Ihres eben genannten Kunden- und Prozessnamens um.
     6. Öffnen Sie die eben umbenannte Datei in einem Texteditor und passen Sie `MandantId`, `CustomerName` und `ProcessName` im Attribut `id` ebenfalls an.
     7. Öffnen Sie das Zusammenfassung-Formular (siehe dazu [den Abschnitt "Formulare bearbeiten"](#formulare-bearbeiten)).
        Bearbeiten Sie die "Schaltflächen" (im Formular ganz unten) und passen Sie dort beim `continue` Button die Attribute `Bezeichnung` und `Hilfetext` Ihrem Prozess entsprechend an.
-19. Sollen die antragstellenden Personen bezahlen, bevor der Antrag an die zuständige Stelle übermittelt wird?
+22. Sollen die antragstellenden Personen bezahlen, bevor der Antrag an die zuständige Stelle übermittelt wird?
     - Falls **Ja**:
       1. Prüfen Sie, welchen Bezahldienstleister Sie einsetzen (möchten) und organisieren Sie ggf. die benötigten Konfigurationsdaten.
          Die unterstützten Bezahldienstleister finden Sie [in der Dokumentation unter "paymentConfig"](https://doku.pmp.seitenbau.com/display/DFOV2/paymentConfig).
@@ -161,18 +154,18 @@ Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in 
       1. Entfernen Sie im Prozessmodell die Schritte `Bezahlung konfigurieren` und `Bezahlung`
       2. Setzen Sie die ausgehende Verbindung des *Exclusive Gateways* so, dass es direkt mit dem nächsten Schritt `PDF generieren` verbunden ist.
       3. Löschen Sie die Datei `scripts/processIdHere/setupPayment.groovy`
-20. Passen Sie den Datentransfer an Fit-Connect an:
+23. Passen Sie den Datentransfer an Fit-Connect an:
     1. Öffnen Sie `scripts/processIdHere/prepareFitConntectTransfer.groovy` in Ihrer IDE und befüllen Sie die Variable `fitConnectPayload` mit einem Ihrem Fachverfahren entsprechenden Wert.
     2. Prüfen Sie, ob die vorgeschlagene Logik zum Ermitteln der Anhänge (d.h. das Setzen der Variable `fitConnectAttachments`) in Ihrem Fachkontext sinnvoll ist.
        Falls nicht, ändern Sie diese ab.
     3. Passen Sie die Properties des `Daten an FIT-Connect senden` Servicetasks an:
        ![img.png](manual-resources/process-edit-fitconnect-properties.png)
        Alle Properties sind [in der Dokumentation unter "Einreichungen bei FIT-Connect"](https://doku.pmp.seitenbau.com/display/DFOV2/Einreichungen+bei+FIT-Connect) gelistet.
-21. Passen Sie die Nachricht an das Nutzerkonto Bund der antragstellenden Person an, indem Sie die beiden Platzhalter im `Nachricht an Nutzerkonto Bund schicken` durch Ihre Werte ersetzen:
+24. Passen Sie die Nachricht an das Nutzerkonto Bund der antragstellenden Person an, indem Sie die beiden Platzhalter im `Nachricht an Nutzerkonto Bund schicken` durch Ihre Werte ersetzen:
     ![img.png](manual-resources/process-edit-nutzerkonto-bund-message.png)
-22. Passen Sie die Abschlussseite an:
-    Ersetzen Sie den Platzhalter im Attribut `Name` (im Reiter `General`)
-    Ersetzen Sie den Platzhalter für die nächsten Schritte im Attribut `Documentation` (im Reiter `Documentation`).
+25. Passen Sie die Abschlussseite an:
+    Ersetzen Sie den Platzhalter im Attribut `Name` (im Reiter `General`) und
+    ersetzen Sie den Platzhalter für die nächsten Schritte im Attribut `Documentation` (im Reiter `General`).
 
 ### Formulare bearbeiten
 
@@ -184,7 +177,7 @@ Einfacher ist jedoch die Bearbeitung mit dem grafischen Editor.
 Sie starten diesen über folgenden gradle-Befehlt:
 
 ```bash
-./gradlew startLocalHttpServer # launch formdesigner
+./gradlew startLocalHttpServer # launch formdesigner and processdesigner
 ```
 
 Dabei wird ein lokaler Server gestartet, der auf einen freien Port hört.
