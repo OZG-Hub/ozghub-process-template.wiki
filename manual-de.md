@@ -12,7 +12,7 @@ Weniger technisch versierte Personen werden wahrscheinlich mehr Erfolg finden, i
 ## Vorgehen zur Nutzung der Vorlage
 
 Hinweis: Diese Anleitung behandelt nur technische Schritte.
-Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in der [Dokumentation für Online-Dienste-Hersteller unter "Ablauf OZG-Hub"](https://doku.pmp.seitenbau.com/display/DFOV2/Ablauf+OZG-Hub#AblaufOZGHub-Zug%C3%A4ngebeantragen) zu finden. 
+Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in der [Dokumentation für Online-Dienste-Hersteller unter "Onboarding"](https://doku.pmp.seitenbau.com/x/GJKJCg) zu finden. 
 
 ### Vorbedingungen
 
@@ -26,7 +26,7 @@ Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in 
     Einen `serviceName`, `serviceIdentifier`,  `mimeType` und eine `schemaUrl`.
     Bitte erkundigen Sie sich bei der Landesredaktion, bzw. den Entwicklern des Fachverfahrens zu diesen.
 - Falls Sie die Bezahlfunktion nutzen möchten, benötigen Sie entsprechende Konfigurationsdaten, die Sie von den jeweiligen Bezahldienstleistern erhalten.
-  Die unterstützten Bezahldienstleister finden Sie [in der Dokumentation unter "paymentConfig"](https://doku.pmp.seitenbau.com/display/DFOV2/paymentConfig).
+  Die unterstützten Bezahldienstleister finden Sie [in der Dokumentation unter "paymentConfig"](https://doku.pmp.seitenbau.com/x/zYDbAw).
 
 #### Softwareseitig
 
@@ -46,8 +46,8 @@ Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in 
 2. Entscheiden Sie sich für die ID Ihres Prozesses. Vermeiden Sie Sonderzeichen. Wir empfehlen, Kunden- und Prozessname im camelCase aneinander zu reihen, z. B. `musterstadtBeispielBeantragen`.
 3. Benennen Sie die Datei `models/customerNameProcessName.bpmn` entsprechend um. z. B. `models/musterstadtBeispielBeantragen.bpmn`
 4. Damit Ihr Prozess Login-Optionen wie `Bund ID` oder `Mein Unternehmenskonto` verwenden kann oder Sie zusätzlich Formularfelder mit Vertrauensniveau-Attributen befüllen können, benötigen Sie eine Metadaten Datei. 
-   1. Benennen Sie die Datei `metadata/customerNameProcessName.json` dazu entsprechend um. z. B. `metadata/musterstadtBeispielBeantragen.json`. Bitte beachten Sie, dass die Metadata Datei den gleichen Namen wie die Prozessmodell Datei tragen muss. Mehr Informationen dazu finden Sie in [der Dokumentation unter "Konfiguration und Projektstruktur"](https://doku.pmp.seitenbau.com/x/RwlfAw).
-   2. Passen Sie die `metadata/customerNameProcessName.json` auf Ihren Prozess an: Sie können das Authentifizierungsmittel, sowie die Attribute definieren, die auf einem bestimmten Vertrauensniveau ausgelesen werden sollen. Mehr Informationen dazu finden Sie in [der Dokumentation unter "Vertrauensniveaus"](https://doku.pmp.seitenbau.com/display/DFOV2/Vertrauensniveaus).
+   1. Benennen Sie die Datei `metadata/customerNameProcessName.json` dazu entsprechend um. z. B. `metadata/musterstadtBeispielBeantragen.json`. Bitte beachten Sie, dass die Metadata Datei den gleichen Namen wie die Prozessmodell Datei tragen muss.
+   2. Passen Sie die `metadata/customerNameProcessName.json` auf Ihren Prozess an: Sie können das Authentifizierungsmittel, sowie die Attribute definieren, die auf einem bestimmten Vertrauensniveau ausgelesen werden sollen. Mehr Informationen dazu finden Sie in [der Dokumentation unter "Vertrauensniveaus"](https://doku.pmp.seitenbau.com/x/voDbAw).
 5. Benennen Sie das Verzeichnis `scripts/processIdHere` ebenfalls entsprechend.
    Ändern Sie die package-Namen innerhalb der Script-Dateien in diesem Verzeichnis.
 6. Passen Sie die Datei `README.md` so an, dass Sie Ihren Prozess (und nicht mehr die Prozess-Vorlage) beschreibt.
@@ -72,16 +72,21 @@ Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in 
       ![img.png](manual-resources/processdesignerProcessInfo.png)
 16. Klicken Sie auf den Reiter `General`, um weitere Einstellungen vorzunehmen.
     1. Tauschen Sie, im Attribut `ID` die `MANDANTENID` durch die ID Ihres Mandanten auf dem OZG-Hub aus.
-       (Das Beantragen einer Mandanten-ID ist in der [Dokumentation unter "Ablauf OZG-Hub" → "Zugänge beantragen"](https://doku.pmp.seitenbau.com/display/DFOV2/Ablauf+OZG-Hub#AblaufOZGHub-Zug%C3%A4ngebeantragen) beschrieben.)
+       (Das Beantragen einer Mandanten-ID ist in der [Dokumentation unter "Ablauf der Online-Dienste Entwicklung: OZG-Hub"](https://doku.pmp.seitenbau.com/x/LJKJCg) beschrieben.)
     2. Tauschen Sie, im Attribut `ID`, den Text `customerNameProcessNameAllCamelCase` durch Ihre Prozess-ID aus.
     3. Tauschen Sie den Text im Attribut `Name` durch den anzuzeigenden Prozessnamen aus.
        Dieser Text wird den Prozessnutzern an mehreren Stellen angezeigt.
        Leerzeichen und Sonderzeichen sind möglich.
        Gute Prozessnamen sind treffend, kurz, prägnant und verständlich, zum Beispiel: `Hund anmelden`, `SEPA-Lastschriftmandat einrichten` oder `Open-Air Veranstaltung ankündigen`.
     4. Speichern Sie Ihre Änderungen, indem Sie in den oberen Abschnitt auf `Speichern` klicken. 
-17. Falls Ihr Prozess Prozessparameter nutzt, befolgen Sie diese Schritte:
-    1. Lassen Sie diese Parameter im *Jesaja* System eintragen.
-       Nehmen Sie dazu bitte Kontakt mit den Online-Dienst-Betreuern unter ozg-hub@seitenbau.com auf.
+17. Falls Ihr Prozess Prozessparameter nutzt, befolgen Sie folgende Schritte:
+    1. Wählen Sie eine der zwei Möglichkeiten zu Parametrisierung aus:
+       - Jesaja
+         1. Lassen Sie diese Parameter im *Jesaja* System eintragen.  
+            Nehmen Sie dazu bitte Kontakt mit den Online-Dienst-Betreuern unter ozg-hub@seitenbau.com auf.
+       - FIT-Connect Routing-API
+         1. Hinterlegen Sie diese Parameter mithilfe der *FIT-Connect Routing-API*  
+            Das Vorgehen ist unter [Prozessparameter-Pflege in FIT-Connect Routing-API](https://doku.pmp.seitenbau.com/x/2xh9B) beschrieben.
     2. Ergänzen Sie in der Datei `scripts/processId/readProcessParameters.groovy` ihre Parameter in der Liste `expectedParameters`.
     3. Fügen Sie in der gleichen Datei (am Kommentar `Add additional checks for expected values`) weitere Checks ein, welche die Korrektheit der Prozessparameterwerte prüft.
        Werfen Sie eine `IllegalStateException` mit einer hilfreichen Fehlermeldung, falls die Nutzer einen Fehler beim Einstellen der Werte gemacht haben.
@@ -121,7 +126,7 @@ Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in 
     6. Öffnen Sie die eben umbenannte Datei in einem Texteditor und passen Sie `MandantId`, `CustomerName` und `ProcessName` im Attribut `id` ebenfalls an.
     7. Bearbeiten Sie das Formular (siehe dazu [den Abschnitt "Formulare bearbeiten"](#formulare-bearbeiten)) und fügen Sie Felder ein, vom Nutzer abgefragt werden sollen.
        Achten Sie darauf, das fachlich korrekte Vertrauensniveau zu wählen.
-       Mehr Informationen dazu finden Sie in [der Dokumentation unter "Vertrauensniveaus"](https://doku.pmp.seitenbau.com/display/DFOV2/Vertrauensniveaus).
+       Mehr Informationen dazu finden Sie in [der Dokumentation unter "Vertrauensniveaus"](https://doku.pmp.seitenbau.com/x/voDbAw).
     8. Nutzen Sie eine Vorschaltseite?
        - Falls **Ja**, sind keine weiteren Schritte notwendig.
        - Falls **Nein:**
@@ -129,26 +134,15 @@ Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in 
          ![formdesigner-remove-custom-button.png](manual-resources/formdesigner-remove-custom-button.png)
          Entfernen Sie anschließend im Prozessmodell das *Exclusive Gateway*, welches dem Antragsformular folgt, die Verbindungen, welche mit `"Weiter"` und `"Zurück"` (diese wurde eventuell bereits in einem vorherigen Schritt entfernt) beschriftet sind und verbinden Sie das Antragsformular direkt mit dem nächsten Schritt "Formular validieren".
     9. Falls in Ihrem Formular komplexe Validierungen durchgeführt werden sollen, welche den Funktionsumfang der Formular-Engine übersteigen, öffnen Sie die Datei `scripts/processIdHere/validateForm.groovy` und ergänzen Sie Ihre Validierungen.
-21. Passen Sie die Zusammenfassungsseite an:
-    1. Passen Sie das `Name` Attribut (im Reiter `General`) des Zusammenfassung-Formulars an.
-       Dieser Name wird den Nutzern als Formulartitel angezeigt.
-       Gut geeignet ist z. B. der Name Ihres Prozesses, gefolgt von ` - Zusammenfassung`.
-       Sonderzeichen und Leerzeichen sind möglich.
-    2. Ersetzen Sie den Text `MandantId` im Attribut `Form key` (im Reiter `General`) durch Ihre Mandanten-ID.
-    3. Ersetzen Sie den Text `CustomerName` im Attribut `Form key` durch Ihre Kundennamen (z. B. `StadtMusterstadt`).
-       Verwenden Sie keine Sonderzeichen oder Leerzeichen.
-    4. Ersetzen Sie den Text `ProcessName` im Attribut `Form key` durch Ihre Prozess-ID (z. B. `BeispielBeantragen`).
-       Verwenden Sie keine Sonderzeichen oder Leerzeichen.
-    5. Benennen Sie die Datei `forms/CustomerName_ProcessName_SummaryForm-v1.0-de.json` entsprechend Ihres eben genannten Kunden- und Prozessnamens um.
-    6. Öffnen Sie die eben umbenannte Datei in einem Texteditor und passen Sie `MandantId`, `CustomerName` und `ProcessName` im Attribut `id` ebenfalls an.
-    7. Öffnen Sie das Zusammenfassung-Formular (siehe dazu [den Abschnitt "Formulare bearbeiten"](#formulare-bearbeiten)).
-       Bearbeiten Sie die "Schaltflächen" (im Formular ganz unten) und passen Sie dort beim `continue` Button die Attribute `Bezeichnung` und `Hilfetext` Ihrem Prozess entsprechend an.
+21. (Optional) Passen Sie den Submit-Task an:
+    1. Der Submit-Task ist bereits im Template mit generellen Einstellungen hinterlegt. Falls Sie für Ihren Prozess die Konfiguration anpassen wollen, können Sie die Anpassungen in den Skripten `prepareSubmittask.groovy` und `validateSubmit.groovy` vornehmen.  
+       Mögliche Konfigurationsmöglichkeiten und Informationen finden Sie in der Dokumentation unter: [Submit Task](https://doku.pmp.seitenbau.com/x/n4iUC)
 22. Sollen die antragstellenden Personen bezahlen, bevor der Antrag an die zuständige Stelle übermittelt wird?
     - Falls **Ja**:
       1. Prüfen Sie, welchen Bezahldienstleister Sie einsetzen (möchten) und organisieren Sie ggf. die benötigten Konfigurationsdaten.
-         Die unterstützten Bezahldienstleister finden Sie [in der Dokumentation unter "paymentConfig"](https://doku.pmp.seitenbau.com/display/DFOV2/paymentConfig).
+         Die unterstützten Bezahldienstleister finden Sie [in der Dokumentation unter "paymentConfig"](https://doku.pmp.seitenbau.com/x/zYDbAw).
       2. Öffnen Sie die Datei `scripts/processIdHere/setupPayment.groovy` in Ihrer IDE und ersetzen Sie die dortigen Platzhalter durch Ihre Werte.
-         Wir empfehlen [Prozessparameter](https://doku.pmp.seitenbau.com/spaces/DFOV2/pages/64717073/OZG-Hub+Prozessparameterbezug+%C3%BCber+externe+Systeme) für die Konfiguration zu verwenden, da dies eine spätere Änderung ohne neues Deployment des Prozesses ermöglicht.
+         Wir empfehlen [Prozessparameter](https://doku.pmp.seitenbau.com/x/EYHbAw) für die Konfiguration zu verwenden, da dies eine spätere Änderung ohne neues Deployment des Prozesses ermöglicht.
          Achten Sie darauf, die Datei `scripts/processIdHere/readProcessParameters.groovy` anzupassen, falls Sie neue Prozessparameter einführen. 
     - Falls **Nein (Keine Bezahlung)**:
       1. Entfernen Sie im Prozessmodell die Schritte `Bezahlung konfigurieren` und `Bezahlung`
@@ -160,7 +154,7 @@ Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in 
        Falls nicht, ändern Sie diese ab.
     3. Passen Sie die Properties des `Daten an FIT-Connect senden` Servicetasks an:
        ![img.png](manual-resources/process-edit-fitconnect-properties.png)
-       Alle Properties sind [in der Dokumentation unter "Einreichungen bei FIT-Connect"](https://doku.pmp.seitenbau.com/display/DFOV2/Einreichungen+bei+FIT-Connect) gelistet.
+       Alle Properties sind [in der Dokumentation unter "Einreichungen bei FIT-Connect"](https://doku.pmp.seitenbau.com/x/9oDbAw) gelistet.
 24. Passen Sie die Nachricht an das Nutzerkonto Bund der antragstellenden Person an, indem Sie die beiden Platzhalter im `Nachricht an Nutzerkonto Bund schicken` durch Ihre Werte ersetzen:
     ![img.png](manual-resources/process-edit-nutzerkonto-bund-message.png)
 25. Passen Sie die Abschlussseite an:
@@ -171,7 +165,7 @@ Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in 
 
 OZG-Hub Formulare werden als JSON-Dateien im Verzeichnis `forms` gespeichert.
 Es ist also möglich, diese mit einem Texteditor zu bearbeiten, falls Sie das entsprechende JSON-Schema kennen.
-Dieses ist in der [Dokumentation unter "Aufbau eines Formulars"](https://doku.pmp.seitenbau.com/display/DFOV2/Aufbau+eines+Formulars) beschrieben.
+Dieses ist in den Git-Submodule im Ordner `formularschema` beschrieben.
 
 Einfacher ist jedoch die Bearbeitung mit dem grafischen Editor.
 Sie starten diesen über folgenden gradle-Befehlt:
@@ -184,7 +178,7 @@ Dabei wird ein lokaler Server gestartet, der auf einen freien Port hört.
 Rufen Sie anschließend die URL auf, die vom Gradle-Befehl ausgegeben wird.
 Hier finden Sie nun alle, im Unterorder `forms` verfügbaren, Formulare und einen Button um den Server zu beenden.
 Wenn Sie ein Formular auswählen wird dies an den Formulardesigner des OZG-Hub-Dev-Systems übertragen, um dort bearbeitet zu werden.
-Die Verwendung des Formulardesigners ist nicht Bestandteil dieser Anleitung, kann aber [Dokumentation für Online-Dienste-Hersteller unter "Formulardesigner"](https://doku.pmp.seitenbau.com/display/DFOV2/Formulardesigner) eingesehen werden.
+Die Verwendung des Formulardesigners ist nicht Bestandteil dieser Anleitung, kann aber [Dokumentation für Online-Dienste-Hersteller unter "Formulardesigner"](https://doku.pmp.seitenbau.com/x/JoDbAw) eingesehen werden.
 
 Durch einen Klick auf `Speichern und Beenden` (oder nur `Speichern`) wird die Formulardefinition wieder an ihren lokalen Server übertragen, welcher diese anschließend im `forms` Verzeichnis abspeichert.
 Um die Änderungen im git-Versionsverlauf nachvollziehen zu können, empfehlen wir dringend die Datei anschließend von Ihrer IDE auto-formatieren zu lassen.
@@ -227,7 +221,7 @@ export OZGH_PASSWORD=$(bw get password "$ID_OF_CREDENTIALS")
 Anschließend kann der folgende Befehl ausgeführt werden, welcher das Prozessmodell baut und es, zusammen mit den zugehörigen Formularen, auf dem System deployt.
 Dabei wird eine eventuell bereits laufende Version mit gleicher Versionsnummer überschrieben.
 (Dieses Verhalten ist während der Entwicklung meist gewünscht, um nicht unnötig viele unterschiedliche Versionen zu haben, sollte aber bei einem Live-Deployment nicht genutzt werden, da ggf. laufende Produktiv-Instanzen dadurch gelöscht werden.)
-Weitere Informationen zu den Parametern und anderen Tasks finden sich in der [Dokumentation des Gradle-Plugins zur Prozessmodellierung](https://doku.pmp.seitenbau.com/display/DFOV2/Tasks+Gradle-PlugIn+OZG-Hub).
+Weitere Informationen zu den Parametern und anderen Tasks finden sich in der [Dokumentation des Gradle-Plugins zur Prozessmodellierung](https://doku.pmp.seitenbau.com/x/cpKJCg).
 
 ```bash
 ./gradlew buildModel deployProcess deployForms -PduplicateProcesskeyAction="UNDEPLOY" -PversionName="v1.0-SNAPSHOT" -PdeploymentName="DeploymentFromLocalRepository" -Pengine="engineV2"
@@ -243,7 +237,7 @@ verkürzt sich der Befehl auf
 #### Prozess ausführen
 
 Nachdem der Prozess erfolgreich auf dem Entwicklungssystem deployt wurde, kann er gestartet werden.
-Die dafür notwendigen Schritte sind [in der Dokumentation für Online-Dienste-Hersteller unter "Starten von Prozessen"](https://doku.pmp.seitenbau.com/display/DFOV2/Starten+von+Prozessen) beschrieben.
+Die dafür notwendigen Schritte sind [in der Dokumentation für Online-Dienste-Hersteller unter "Starten von Prozessen"](https://doku.pmp.seitenbau.com/x/QIHbAw) beschrieben.
 
 #### Logs einsehen
 
@@ -251,11 +245,11 @@ Im Falle eines Fehlers erscheint in der Oberfläche in der Regel nur die Nachric
 Um genauere Informationen zur Ursache des Fehlers zu finden, müssen die Logs eingesehen werden.
 
 Dies erfolgt über einen REST-Endpunkt der jeweiligen Umgebung.
-Beschrieben ist der Endpunkt und seine Parameter in der [Dokumentation des Gradle-Plugins unter "Schnittstelle zum Lesen der Logs"](https://github.com/OZG-Hub/ozghub-prozess-gradle-plugin/blob/master/Schnittstellen.md#schnittstelle-zum-lesen-der-logs).
+Beschrieben ist der Endpunkt und seine Parameter in der [Dokumentation des Gradle-Plugins](https://doku.pmp.seitenbau.com/x/cpKJCg).
 
 Logs können auch ohne einen Fehler geschrieben werden, z. B. um die Antwort eines Drittsystems zu protokollieren.
-Dazu kann die [Logging-Komponente der API](https://doku.pmp.seitenbau.com/display/DFOV2/Prozesslogs) verwendet werden.
+Dazu kann die [Logging-Komponente der API](https://doku.pmp.seitenbau.com/x/RIHbAw) verwendet werden.
 
 ### Prozess veröffentlichen
 
-Die Schritte zum Veröffentlichen von Prozessen werden in der [Dokumentation für Online-Dienste-Hersteller unter "Livegang"](https://doku.pmp.seitenbau.com/display/DFOV2/Livegang) beschrieben.
+Die Schritte zum Veröffentlichen von Prozessen werden in der [Dokumentation für Online-Dienste-Hersteller unter "Livegang"](https://doku.pmp.seitenbau.com/x/RYHbAw) beschrieben.
