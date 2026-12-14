@@ -155,11 +155,34 @@ Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in 
     3. Passen Sie die Properties des `Daten an FIT-Connect senden` Servicetasks an:
        ![img.png](manual-resources/process-edit-fitconnect-properties.png)
        Alle Properties sind [in der Dokumentation unter "Einreichungen bei FIT-Connect"](https://doku.pmp.seitenbau.com/x/9oDbAw) gelistet.
-24. Passen Sie die Nachricht an das Nutzerkonto Bund der antragstellenden Person an, indem Sie die beiden Platzhalter im `Nachricht an Nutzerkonto Bund schicken` durch Ihre Werte ersetzen:
-    ![img.png](manual-resources/process-edit-nutzerkonto-bund-message.png)
+       Setzen Sie insbesondere `callbackMessageName` auf den Namen der BPMN-Message, über welche die Statusänderungen der Einreichung empfangen werden sollen.
+       Im Template ist das `fitConnectSubmissionCallback`: Die gleichnamige Message ist im Prozessmodell definiert und das Callback-Objekt wird in die Prozessinstanzvariable `fitConnectSubmissionCallback` geschrieben.
+    4. Das Template wertet die Statusänderungen von FIT-Connect aus:
+       Nach der Übertragung setzt der Schritt `FIT-Connect Deadline setzen` (`scripts/processIdHere/setDeadline.groovy`) die Variable `fitConnectSubmissionDeadline` auf 15 Tage in der Zukunft.
+       Die Prozessinstanz bleibt anschließend aktiv und wartet auf einen Callback von FIT-Connect (Schritt `Auf FIT-Connect-Statusänderung warten`).
+       Damit sie während dieser Wartezeit nicht versehentlich beendet werden kann, setzt der Schritt `FIT-Connect Resultat verarbeiten` die Variable `killable` auf `false`.
+       - Wird die Einreichung angenommen (Event `https://schema.fitko.de/fit-connect/events/accept-submission`), endet die Prozessinstanz ohne weitere Nachricht an die antragstellende Person.
+       - Wird die Einreichung zurückgewiesen (Event `https://schema.fitko.de/fit-connect/events/reject-submission`), wird über den Schritt `Ablehnungsnachricht an Nutzerkonto Bund schicken` eine Nachricht an die antragstellende Person versendet.
+         Eine Zurückweisung durch FIT-Connect ist rein technisch und bedeutet nicht zwingend, dass der Antrag fachlich falsch ist.
+       - Geht innerhalb der 15 Tage kein Callback ein, wird die Prozessinstanz durch den Timer `15 Tage abgelaufen` beendet.
+       Prüfen Sie, ob diese Frist zu Ihrem Fachverfahren passt, und passen Sie sie andernfalls in `setDeadline.groovy` an.
+       Welche Events FIT-Connect auslöst, ist [in der FIT-Connect-Dokumentation zu den Ereignissen](https://docs.fitko.de/fit-connect/docs/getting-started/event-log/events) beschrieben.
+    5. Prüfen Sie die Auswertung des Callbacks in `scripts/processIdHere/evaluateFitConnectCallback.groovy`.
+       Das Template setzt dort anhand des `eventType` die Variable `isRejected`, über welche das Exclusive Gateway `Callback-Auswertung` über die weitere Verarbeitung entscheidet.
+       Falls Sie weitere Events (z. B. Replies) auswerten wollen, ergänzen Sie die Logik an dieser Stelle.
+    6. Passen Sie die Ablehnungsnachricht an:
+       Ersetzen Sie in `scripts/processIdHere/prepareFitConnectRejectMessage.groovy` den Platzhalter `TODO_HIER_PROZESSNAME` und formulieren Sie den Text bei Bedarf um.
+       Der Versand erfolgt über den Servicetask `Ablehnungsnachricht an Nutzerkonto Bund schicken`; dessen Betreff enthält ebenfalls einen Platzhalter.
+24. Passen Sie die Nachrichten an das Nutzerkonto Bund der antragstellenden Person an:
+    1. Ersetzen Sie im `Nachricht an Nutzerkonto Bund schicken` die beiden Platzhalter durch Ihre Werte:
+       ![img.png](manual-resources/process-edit-nutzerkonto-bund-message.png)
+       Der Text beschreibt, dass der Antrag entgegengenommen und zur Abholung durch die zuständige Stelle bereitgestellt wurde.
+    2. Ersetzen Sie den Platzhalter im Betreff des `Ablehnungsnachricht an Nutzerkonto Bund schicken`.
+       Den Text der Nachricht legen Sie in `scripts/processIdHere/prepareFitConnectRejectMessage.groovy` fest.
 25. Passen Sie die Abschlussseite an:
     Ersetzen Sie den Platzhalter im Attribut `Name` (im Reiter `General`) und
     ersetzen Sie den Platzhalter für die nächsten Schritte im Attribut `Documentation` (im Reiter `General`).
+    Der vorgegebene Text beschreibt, dass der Antrag entgegengenommen und zur Abholung durch die zuständige Stelle bereitgestellt wurde, und nicht, dass er bereits fachlich bearbeitet ist.
 
 ### Formulare bearbeiten
 
