@@ -167,6 +167,7 @@ Das organisatorische Vorgehen (z. B. wie Sie ein Nutzerkonto bekommen) ist in 
        - Geht innerhalb der 15 Tage kein Callback ein, wird die Prozessinstanz durch den Timer `15 Tage abgelaufen` beendet.
        Prüfen Sie, ob diese Frist zu Ihrem Fachverfahren passt, und passen Sie sie andernfalls in `setDeadline.groovy` an.
        Welche Events FIT-Connect auslöst, ist [in der FIT-Connect-Dokumentation zu den Ereignissen](https://docs.fitko.de/fit-connect/docs/getting-started/event-log/events) beschrieben.
+         - Die 15 Tage Deadline leitet sich daraus ab, dass ab [14 Tage nach dem Eingang einer neuen Einreichung, diese als nicht zustellbar markiert wird](https://docs.fitko.de/fit-connect/docs/getting-started/notifications-and-deletion-deadlines/#l%C3%B6schung-bei-nicht-erfolgter-abholungantwort) und daher Prozessinstanzen aufgeräumt werden können. 
     5. Prüfen Sie die Auswertung des Callbacks in `scripts/processIdHere/evaluateFitConnectCallback.groovy`.
        Das Template setzt dort anhand des `eventType` die Variable `isRejected`, über welche das Exclusive Gateway `Callback-Auswertung` über die weitere Verarbeitung entscheidet.
        Falls Sie weitere Events (z. B. Replies) auswerten wollen, ergänzen Sie die Logik an dieser Stelle.
